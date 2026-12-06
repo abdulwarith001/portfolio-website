@@ -146,10 +146,15 @@ const ResearchIndexPage = () => {
                 {/* Top Badge & Date */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-1 bg-black text-white rounded-md text-[10px] font-mono font-bold uppercase tracking-wider">
                         {reportBadge}
                       </span>
+                      {paper.id === "nylon-data-curation" && (
+                        <span className="px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-200 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider">
+                          Planned Pretraining Spec
+                        </span>
+                      )}
                       <span className="text-gray-500 font-mono text-[11px]">
                         {paper.category}
                       </span>

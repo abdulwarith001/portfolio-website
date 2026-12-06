@@ -36,7 +36,7 @@ const SimpleFooter = () => {
       const charCenterX = charRect.left + charRect.width / 2 - textRect.left;
       const charCenterY = charRect.top + charRect.height / 2 - textRect.top;
       const distance = Math.sqrt(
-        Math.pow(smoothX - charCenterX, 2) + Math.pow(smoothY - charCenterY, 2)
+        Math.pow(smoothX - charCenterX, 2) + Math.pow(smoothY - charCenterY, 2),
       );
 
       const scale =

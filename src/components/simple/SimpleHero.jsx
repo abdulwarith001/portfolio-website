@@ -1,4 +1,5 @@
 import React from "react";
+import { GithubIcon } from "lucide-react";
 
 const SimpleHero = () => {
   return (
@@ -14,7 +15,8 @@ const SimpleHero = () => {
           </h1>
 
           <p className="text-2xl md:text-3xl font-bold text-gray-800 leading-snug tracking-tight max-w-xl">
-            Software Engineer building backend systems, AI infrastructure, and production applications.
+            Software Engineer building backend systems, AI infrastructure, and
+            production applications.
           </p>
         </div>
 
@@ -25,7 +27,9 @@ const SimpleHero = () => {
             className="px-7 py-3.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all active:scale-95 shadow-sm flex items-center space-x-2"
           >
             <span>View Projects</span>
-            <span className="text-[11px]" aria-hidden="true">↓</span>
+            <span className="text-[11px]" aria-hidden="true">
+              ↓
+            </span>
           </a>
 
           <a
@@ -50,6 +54,17 @@ const SimpleHero = () => {
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
+          </a>
+
+          <a
+            href="https://github.com/abdulwarith001"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-3.5 bg-gray-50 text-black border border-gray-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-black hover:bg-white transition-all active:scale-95 flex items-center space-x-2"
+          >
+            <GithubIcon size={14} aria-hidden="true" />
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>

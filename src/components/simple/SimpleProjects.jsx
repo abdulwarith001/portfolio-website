@@ -12,8 +12,9 @@ const ProjectCard = ({ project, onProjectSelect, featured = false }) => {
   });
 
   const currentImage = project.images
-    ? (activePlatform === "Mobile" ? project.images.mobile : project.images.web) ||
-      project.image
+    ? (activePlatform === "Mobile"
+        ? project.images.mobile
+        : project.images.web) || project.image
     : project.image;
 
   return (
@@ -214,14 +215,16 @@ const ProjectCard = ({ project, onProjectSelect, featured = false }) => {
 };
 
 const SimpleProjects = ({ onProjectSelect }) => {
-  const featuredReports = researchData.filter((paper) => Boolean(paper.pdfUrl)).slice(0, 2);
+  const featuredReports = researchData
+    .filter((paper) => Boolean(paper.pdfUrl))
+    .slice(0, 2);
   const featuredModel = projectsData.find((p) => p.id === "nylon-v1");
   const flagshipOrder = ["paypaxe", "nova", "openlaw", "noteiq"];
   const flagshipProjects = flagshipOrder
     .map((id) => projectsData.find((p) => p.id === id))
     .filter(Boolean);
   const otherProjects = projectsData.filter((p) =>
-    ["money-wrapped", "movieverse", "luckywho", "always-secure"].includes(p.id)
+    ["money-wrapped", "movieverse", "luckywho", "always-secure"].includes(p.id),
   );
 
   return (
@@ -233,24 +236,16 @@ const SimpleProjects = ({ onProjectSelect }) => {
             Selected Work
           </span>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-black">
-            Production Systems &amp; AI Infrastructure
+            Featured Systems &amp; Case Studies
           </h2>
           <p className="text-base text-gray-600 max-w-2xl">
-            End-to-end backend engines, production web and mobile applications, and custom language model infrastructure.
+            Click any project to inspect the problem, engineering contribution,
+            architecture decisions, and verifiable results.
           </p>
         </div>
 
         {/* Flagship Foundation Model + 4 Production Products Grid */}
         <div className="space-y-10">
-          <div className="space-y-1">
-            <h3 className="text-xl font-bold tracking-tight text-black">
-              Featured Systems &amp; Case Studies
-            </h3>
-            <p className="text-xs text-gray-500">
-              Click any project to inspect the problem, engineering contribution, architecture decisions, and verifiable results.
-            </p>
-          </div>
-
           {featuredModel && (
             <ProjectCard
               project={featuredModel}
@@ -281,7 +276,9 @@ const SimpleProjects = ({ onProjectSelect }) => {
                 Technical Reports
               </h3>
               <p className="text-xs text-gray-500 max-w-xl">
-                Written engineering specifications and benchmarks covering Nylon tokenization and the two-stage data curation protocol designed for the planned 1.3B-parameter run.
+                Written engineering specifications and benchmarks covering Nylon
+                tokenization and the two-stage data curation protocol designed
+                for the planned 1.3B-parameter run.
               </p>
             </div>
 
@@ -297,7 +294,10 @@ const SimpleProjects = ({ onProjectSelect }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featuredReports.map((report, index) => {
               const isLatest = index === 0;
-              const reportNumber = report.id === "nylon-data-curation" ? "Report No. 02" : "Report No. 01";
+              const reportNumber =
+                report.id === "nylon-data-curation"
+                  ? "Report No. 02"
+                  : "Report No. 01";
               const statBadges = report.stats
                 ? Object.entries(report.stats)
                     .filter(([key]) => key !== "pdfSize")
@@ -313,10 +313,10 @@ const SimpleProjects = ({ onProjectSelect }) => {
                       : "bg-gray-50/70 border border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm hover:border-gray-300 transition-all"
                   }
                 >
-                  {isLatest && (
+                  {report.id === "nylon-data-curation" && (
                     <div className="absolute top-4 right-4">
                       <span className="px-2.5 py-1 bg-black text-white text-[9px] font-mono font-bold uppercase tracking-wider rounded-md">
-                        Latest Report
+                        Planned Pretraining Spec
                       </span>
                     </div>
                   )}
@@ -330,7 +330,9 @@ const SimpleProjects = ({ onProjectSelect }) => {
                       >
                         {reportNumber}
                       </span>
-                      <span className="text-gray-500 font-mono text-[11px]">{report.date}</span>
+                      <span className="text-gray-500 font-mono text-[11px]">
+                        {report.date}
+                      </span>
                     </div>
 
                     <div className="space-y-2">
@@ -375,7 +377,12 @@ const SimpleProjects = ({ onProjectSelect }) => {
                       }`}
                     >
                       <Download size={13} />
-                      <span>PDF{report.stats?.pdfSize ? ` (${report.stats.pdfSize})` : ""}</span>
+                      <span>
+                        PDF
+                        {report.stats?.pdfSize
+                          ? ` (${report.stats.pdfSize})`
+                          : ""}
+                      </span>
                     </a>
 
                     <Link
@@ -399,7 +406,8 @@ const SimpleProjects = ({ onProjectSelect }) => {
               Other Selected Projects
             </h3>
             <p className="text-xs text-gray-500">
-              Specialized engines, cryptographic tools, and backend ledger systems.
+              Specialized engines, cryptographic tools, and backend ledger
+              systems.
             </p>
           </div>
 

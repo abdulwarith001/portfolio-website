@@ -3,7 +3,10 @@ import experienceData from "../../data/experience.json";
 
 const SimpleExperience = () => {
   return (
-    <section id="experience" className="py-16 md:py-24 px-6 bg-white border-t border-gray-100">
+    <section
+      id="experience"
+      className="py-16 md:py-24 px-6 bg-white border-t border-gray-100"
+    >
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
         <div className="space-y-3">
@@ -14,7 +17,8 @@ const SimpleExperience = () => {
             Professional Experience
           </h2>
           <p className="text-base text-gray-600 max-w-xl">
-            Backend services, financial platforms, and production web and mobile applications shipped across startups and product teams.
+            Backend services, financial platforms, and production web and mobile
+            applications shipped across startups and product teams.
           </p>
         </div>
 

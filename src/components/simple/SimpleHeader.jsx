@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, GithubIcon } from "lucide-react";
 
 const SimpleHeader = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,7 +21,7 @@ const SimpleHeader = () => {
     { name: "Technical Reports", to: "/technical-reports" },
     { name: "Capabilities", href: isHome ? "#capabilities" : "/#capabilities" },
     { name: "Experience", href: isHome ? "#experience" : "/#experience" },
-    { name: "About", href: isHome ? "#about" : "/#about" }
+    { name: "About", href: isHome ? "#about" : "/#about" },
   ];
 
   return (
@@ -61,11 +61,23 @@ const SimpleHeader = () => {
               >
                 {item.name}
               </a>
-            )
+            ),
           )}
         </nav>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2.5">
+          <a
+            href="https://github.com/abdulwarith001"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+            title="GitHub"
+            className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-bold text-gray-700 hover:text-black bg-gray-50 hover:bg-gray-100 border border-gray-200/80 rounded-xl transition-colors"
+          >
+            <GithubIcon size={14} aria-hidden="true" />
+            <span className="hidden lg:inline">GitHub</span>
+          </a>
+
           <a
             href={isHome ? "#contact" : "/#contact"}
             className="hidden sm:inline-block px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all active:scale-95"
@@ -106,8 +118,18 @@ const SimpleHeader = () => {
               >
                 {item.name}
               </a>
-            )
+            ),
           )}
+          <a
+            href="https://github.com/abdulwarith001"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMenuOpen(false)}
+            className="text-xs font-bold text-gray-600 hover:text-black uppercase tracking-wider py-1 border-b border-gray-50 flex items-center space-x-2"
+          >
+            <GithubIcon size={14} aria-hidden="true" />
+            <span>GitHub ↗</span>
+          </a>
           <a
             href={isHome ? "#contact" : "/#contact"}
             onClick={() => setIsMenuOpen(false)}
