@@ -1,55 +1,58 @@
-import React from 'react';
-import experienceData from '../../data/experience.json';
+import React from "react";
+import experienceData from "../../data/experience.json";
 
 const SimpleExperience = () => {
   return (
-    <section id="experience" className="py-10 md:py-20 px-6 bg-white border-t border-gray-50">
-      <div className="max-w-3xl mx-auto space-y-10">
-        
+    <section id="experience" className="py-16 md:py-24 px-6 bg-white border-t border-gray-100">
+      <div className="max-w-5xl mx-auto space-y-12">
         {/* Section Header */}
-        <div className="text-left md:text-center space-y-4">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
-            Work Experience
+        <div className="space-y-3">
+          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray-500">
+            Background
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-black">
+            Professional Experience
           </h2>
-          <div className="h-0.5 w-12 bg-gray-100 md:mx-auto"></div>
+          <p className="text-base text-gray-600 max-w-xl">
+            Backend services, financial platforms, and production web and mobile applications shipped across startups and product teams.
+          </p>
         </div>
 
-        {/* Experience Rows */}
-        <div className="space-y-8">
+        {/* Experience Timeline */}
+        <div className="divide-y divide-gray-100 border-t border-b border-gray-100">
           {experienceData.map((exp) => (
-            <div 
-              key={exp.id} 
-              className="flex flex-col md:flex-row md:items-center justify-between gap-4 group transition-all duration-300"
+            <div
+              key={exp.id}
+              className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
             >
               {/* Duration */}
-              <div className="md:w-1/3">
-                <span className="text-sm font-medium text-gray-400 group-hover:text-gray-600 transition-colors">
+              <div className="md:col-span-3">
+                <span className="font-mono text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   {exp.duration}
                 </span>
               </div>
 
-              {/* Position & Company & Achievements */}
-              <div className="md:w-2/3 space-y-4">
-                <div className="flex flex-wrap items-center md:justify-end gap-x-2 gap-y-3">
-                  <span className="text-lg font-semibold text-gray-900 leading-tight">
-                    {exp.role} at
+              {/* Role, Company & Achievements */}
+              <div className="md:col-span-9 space-y-3">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <h3 className="text-lg md:text-xl font-bold text-black tracking-tight">
+                    {exp.role}
+                  </h3>
+                  <span className="text-gray-400">·</span>
+                  <span className="text-base font-semibold text-gray-700">
+                    {exp.company}
                   </span>
-                  
-                  {/* Company Pill */}
-                  <div className="inline-flex items-center space-x-2 px-4 py-1.5 bg-white border border-gray-100 rounded-full shadow-sm shadow-blue-500/5 group-hover:border-blue-200 group-hover:bg-blue-50/30 transition-all duration-300 cursor-pointer">
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                    <span className="text-sm font-bold text-blue-600 tracking-tight">
-                      {exp.company}
-                    </span>
-                  </div>
                 </div>
 
-                {/* Achievements List */}
                 {exp.achievements && (
-                  <ul className="space-y-2 md:text-right">
+                  <ul className="space-y-2 pt-1">
                     {exp.achievements.map((achievement, idx) => (
-                      <li key={idx} className="text-sm text-gray-500 leading-relaxed">
-                        {achievement}
+                      <li
+                        key={idx}
+                        className="flex items-start space-x-2.5 text-sm text-gray-600 leading-relaxed"
+                      >
+                        <span className="text-gray-400 mt-0.5 shrink-0">•</span>
+                        <span>{achievement}</span>
                       </li>
                     ))}
                   </ul>
@@ -57,11 +60,6 @@ const SimpleExperience = () => {
               </div>
             </div>
           ))}
-        </div>
-        
-        {/* Subtle Bottom Divider */}
-        <div className="pt-6">
-          <div className="h-px w-full bg-gray-50"></div>
         </div>
       </div>
     </section>

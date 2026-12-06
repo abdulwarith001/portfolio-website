@@ -3,7 +3,11 @@ import { Helmet } from 'react-helmet-async';
 
 const SEO = ({ title, description, keywords, image, url, type = 'website' }) => {
   const siteName = 'Abdulwarith';
-  const fullTitle = title ? `${title} | ${siteName}` : 'Abdulwarith | Systems Engineering & Technical Reports';
+  const fullTitle = title
+    ? title.toLowerCase().includes(siteName.toLowerCase())
+      ? title
+      : `${title} | ${siteName}`
+    : 'Abdulwarith | Systems Engineering & Technical Reports';
   const defaultDescription = 'Technical reports, compact language models, hardware-aligned tokenizers, and production systems engineering by Abdulwarith.';
   const defaultKeywords = 'Tokenizer, Byte-Level BPE, uint16, Language Models, Systems Engineering, Technical Reports, PyTorch';
   const siteUrl = 'https://www.enigmare.xyz';

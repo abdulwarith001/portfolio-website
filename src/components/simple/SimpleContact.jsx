@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GithubIcon, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { GithubIcon, CheckCircle2, AlertCircle, Loader2, Copy, Check, Download } from 'lucide-react';
 
 const XIcon = ({ size = 20, ...props }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -21,11 +21,26 @@ const SimpleContact = () => {
   });
   
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
   const [errors, setErrors] = useState({});
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const CONTACT_EMAIL = 'hello@enigmare.xyz';
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback if clipboard API is restricted
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
 
   const socials = [
+    { name: 'GitHub', icon: GithubIcon, url: 'https://github.com/abdulwarith001' },
     { name: 'X', icon: XIcon, url: 'https://x.com/enigmare_' },
-    { name: 'Github', icon: GithubIcon, url: 'https://github.com/abdulwarith001' },
     { name: 'WhatsApp', icon: WhatsAppIcon, url: 'https://wa.me/+2348147801152' },
   ];
 
@@ -58,13 +73,14 @@ const SimpleContact = () => {
     if (!validateForm()) return;
     
     setStatus('loading');
+    setErrorMessage('');
     
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
     
     if (!accessKey) {
-      console.error("Web3Forms Access Key is missing in .env file");
+      console.error("Web3Forms Access Key is missing in environment configuration");
+      setErrorMessage(`Form delivery is currently unavailable. Please email ${CONTACT_EMAIL} directly.`);
       setStatus('error');
-      setTimeout(() => setStatus('idle'), 5000);
       return;
     }
     
@@ -90,17 +106,15 @@ const SimpleContact = () => {
       if (result.success) {
         setStatus('success');
         setFormData({ name: '', email: '', message: '' });
-        // Reset back to idle after 5 seconds
-        setTimeout(() => setStatus('idle'), 5000);
       } else {
         console.error("Web3Forms Error:", result);
+        setErrorMessage(`Could not deliver your message. Please try again or email ${CONTACT_EMAIL} directly.`);
         setStatus('error');
-        setTimeout(() => setStatus('idle'), 5000);
       }
     } catch (error) {
       console.error("Form Submission Error:", error);
+      setErrorMessage(`Network error while sending. Please email ${CONTACT_EMAIL} directly.`);
       setStatus('error');
-      setTimeout(() => setStatus('idle'), 5000);
     }
   };
 
@@ -109,7 +123,7 @@ const SimpleContact = () => {
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Header */}
         <div className="space-y-4">
-          <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-300">
+          <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-500">
             Get In Touch
           </h2>
           <h3 className="text-4xl md:text-6xl font-black tracking-tighter text-black leading-tight">
@@ -121,25 +135,64 @@ const SimpleContact = () => {
         {/* Contact info grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-4">
           <div className="space-y-8">
-            <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Email me at</p>
-              <a href="mailto:hello@enigmare.xyz" className="text-2xl font-bold text-black border-b-2 border-transparent hover:border-black transition-all">
-                hello@enigmare.xyz
-              </a>
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Email me at</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-xl sm:text-2xl font-bold text-black border-b-2 border-transparent hover:border-black transition-all break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-black text-xs font-bold rounded-lg transition-colors active:scale-95"
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={13} className="text-emerald-600" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
+
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Resume / CV</p>
+              <div>
+                <a
+                  href="/files/Abdulwahab Abdulwarith.pdf"
+                  download="Abdulwarith_CV.pdf"
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white text-black border border-gray-200 hover:border-black text-xs font-bold uppercase tracking-wider rounded-xl transition-all active:scale-95"
+                >
+                  <Download size={14} />
+                  <span>Download CV (PDF)</span>
+                </a>
+              </div>
+            </div>
+
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Socials</p>
-              <div className="flex space-x-6 pt-2">
+              <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Links</p>
+              <div className="flex flex-wrap gap-3 pt-2">
                 {socials.map((social) => (
                   <a 
                     key={social.name} 
                     href={social.url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="p-2.5 bg-gray-50 rounded-xl text-gray-600 hover:text-black hover:bg-gray-100 transition-all border border-gray-100 hover:border-black active:scale-95 group"
+                    className="inline-flex items-center space-x-2 px-3.5 py-2.5 bg-gray-50 rounded-xl text-gray-700 hover:text-black hover:bg-gray-100 transition-all border border-gray-200/80 hover:border-black active:scale-95 group text-xs font-bold"
                     aria-label={social.name}
                   >
-                    <social.icon size={20} className="group-hover:scale-110 transition-transform" />
+                    <social.icon size={16} className="group-hover:scale-105 transition-transform" />
+                    <span>{social.name}</span>
                   </a>
                 ))}
               </div>
@@ -165,7 +218,9 @@ const SimpleContact = () => {
             <form onSubmit={handleSubmit} className={`space-y-6 transition-opacity duration-300 ${status === 'success' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-1">
+                  <label htmlFor="contact-name" className="sr-only">Name</label>
                   <input 
+                    id="contact-name"
                     type="text" 
                     name="name"
                     value={formData.name}
@@ -177,7 +232,9 @@ const SimpleContact = () => {
                   {errors.name && <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider">{errors.name}</p>}
                 </div>
                 <div className="space-y-1">
+                  <label htmlFor="contact-email" className="sr-only">Email</label>
                   <input 
+                    id="contact-email"
                     type="email" 
                     name="email"
                     value={formData.email}
@@ -190,7 +247,9 @@ const SimpleContact = () => {
                 </div>
               </div>
               <div className="space-y-1">
+                <label htmlFor="contact-message" className="sr-only">Message</label>
                 <textarea 
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -203,9 +262,15 @@ const SimpleContact = () => {
               </div>
 
               {status === 'error' && (
-                <div className="flex items-center space-x-2 text-red-500 bg-red-50 p-3 rounded-lg animate-shake">
-                  <AlertCircle size={16} />
-                  <span className="text-xs font-bold">Something went wrong. Please try again.</span>
+                <div
+                  role="alert"
+                  aria-live="polite"
+                  className="flex items-start space-x-2 text-red-600 bg-red-50 border border-red-200/70 p-3 rounded-lg animate-shake"
+                >
+                  <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                  <span className="text-xs font-semibold leading-relaxed">
+                    {errorMessage || `Something went wrong. Please email ${CONTACT_EMAIL} directly.`}
+                  </span>
                 </div>
               )}
 

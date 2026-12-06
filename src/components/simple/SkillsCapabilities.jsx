@@ -2,47 +2,47 @@ import React from "react";
 
 const capabilities = [
   {
-    title: "AI Systems",
-    skills: "Foundation models · Tokenizers · Pretraining · RAG · Agents",
+    title: "Backend & Financial Systems",
+    skills: "Node.js · TypeScript · MongoDB · Redis · APIs · Docker · AWS",
     description:
-      "Building language model training stacks from first principles, custom hardware-aligned tokenizers, and deterministic reasoning engines.",
+      "Designing reliable backend APIs, transactional ledgers, statutory financial calculation engines, and zero-knowledge security workflows.",
     proof: [
-      "Hardware-aligned uint16 byte-level BPE tokenizer co-designed for compact models",
-      "Decoder-only transformer pretraining with PyTorch DDP and GRPO verifiable RL",
-      "Vector retrieval over 320+ constitutional sections with verified citations"
-    ],
-    projects: [
-      { name: "Nylon Engine", link: "nylon" },
-      { name: "Nova Agent", link: "nova" },
-      { name: "OpenLaw", link: "openlaw" },
-      { name: "NoteIQ", link: "noteiq" }
-    ]
-  },
-  {
-    title: "Backend & Fintech",
-    skills: "Node.js · APIs · financial logic · encryption · data systems",
-    description:
-      "Developing mission-compliant financial algorithms, ledger reconciliation, and cryptographic privacy.",
-    proof: [
-      "Automated Nigerian SME PAYE tax and deduction calculation engine",
-      "Client-side AES-256 zero-knowledge encryption with burn-on-read storage",
-      "Verifiable deterministic randomness (Ngozi sequence) for raffle ticketing"
+      "Automated Nigerian SME PAYE payroll tax and cooperative savings ledger reconciliation (Paypaxe)",
+      "High-concurrency ticketing, wallet ledgers, and verifiable draw randomness (Luckywho)",
+      "Client-side AES-256 zero-knowledge encryption with burn-on-read Upstash Redis storage (Always Secure)"
     ],
     projects: [
       { name: "Paypaxe", link: "paypaxe" },
-      { name: "Always Secure", link: "always-secure" },
-      { name: "Luckywho", link: "luckywho" }
+      { name: "Luckywho", link: "luckywho" },
+      { name: "Always Secure", link: "always-secure" }
     ]
   },
   {
-    title: "Product Engineering",
-    skills: "React · React Native · Expo · TypeScript · production deployment",
+    title: "AI Infrastructure & Systems",
+    skills: "PyTorch · Pretraining · SFT / DPO · Tokenizers · RAG · Agents",
     description:
-      "Shipping high-reliability cross-platform applications to web browsers and native mobile app stores.",
+      "Building language model training stacks from first principles, hardware-aligned tokenizers, citation-grounded RAG pipelines, and local agent runtimes.",
     proof: [
-      "4 mobile applications deployed across iOS App Store & Google Play Store",
-      "Biometric security, push notifications, and offline state synchronization",
-      "Design systems with tight typographic hierarchy and fast client-side performance"
+      "Pretrained Nylon V1 (338M) on 5.36B tokens across 2× RTX 5090s, aligned via SFT & DPO, and released GGUF weights on Hugging Face",
+      "Hardware-aligned V = 65,536 uint16 byte-level BPE tokenizer with 52.79s induction over 501.2 MB",
+      "Citation-grounded constitutional RAG over 320+ sections (OpenLaw) and parallel OODA agent runtime (Nova Agent)"
+    ],
+    projects: [
+      { name: "Nylon V1", link: "nylon-v1" },
+      { name: "Nylon-Tokenizer", link: "nylon" },
+      { name: "Nova Agent", link: "nova" },
+      { name: "OpenLaw", link: "openlaw" }
+    ]
+  },
+  {
+    title: "Full-Stack & Mobile Applications",
+    skills: "React · Next.js · React Native · Expo · TypeScript · Paystack",
+    description:
+      "Shipping production web interfaces and cross-platform mobile applications with authentication, billing, and responsive performance.",
+    proof: [
+      "Production React Native & Expo apps published on Google Play Store (Paypaxe, NoteIQ)",
+      "Biometric authentication, offline-ready state sync, and 30% mobile load-time reduction on Paypaxe",
+      "Full-stack Next.js products integrating streaming LLMs, Whisper transcription, and Paystack billing"
     ],
     projects: [
       { name: "Paypaxe", link: "paypaxe" },
@@ -57,14 +57,14 @@ const SkillsCapabilities = ({ onProjectSelect }) => {
     <section id="capabilities" className="py-16 md:py-24 px-6 bg-gray-50/50 border-y border-gray-100">
       <div className="max-w-5xl mx-auto space-y-12">
         <div className="space-y-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray-400">
+          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-gray-500">
             Core Competencies
           </span>
           <h2 className="text-3xl md:text-4xl font-black tracking-tight text-black">
             Engineered Capabilities
           </h2>
-          <p className="text-base text-gray-500 max-w-xl">
-            Demonstrated engineering domains backed by code in production.
+          <p className="text-base text-gray-600 max-w-xl">
+            Backend infrastructure, AI systems, and production applications backed by shipped code and verifiable links.
           </p>
         </div>
 
@@ -81,13 +81,13 @@ const SkillsCapabilities = ({ onProjectSelect }) => {
                 <p className="font-mono text-xs font-medium text-indigo-600 leading-relaxed">
                   {cap.skills}
                 </p>
-                <p className="text-xs text-gray-500 leading-relaxed pt-1">
+                <p className="text-xs text-gray-600 leading-relaxed pt-1">
                   {cap.description}
                 </p>
                 <ul className="space-y-2 pt-3 border-t border-gray-100">
                   {cap.proof.map((item, idx) => (
-                    <li key={idx} className="flex items-start space-x-2 text-xs text-gray-700">
-                      <span className="text-gray-300 shrink-0">•</span>
+                    <li key={idx} className="flex items-start space-x-2 text-xs text-gray-700 leading-relaxed">
+                      <span className="text-gray-400 shrink-0">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -95,13 +95,14 @@ const SkillsCapabilities = ({ onProjectSelect }) => {
               </div>
 
               <div className="pt-4 border-t border-gray-100">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-2">
                   Shipped in
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {cap.projects.map((p) => (
                     <button
                       key={p.name}
+                      type="button"
                       onClick={() => {
                         if (onProjectSelect) {
                           onProjectSelect({ id: p.link });

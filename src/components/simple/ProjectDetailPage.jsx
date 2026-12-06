@@ -40,6 +40,8 @@ const ProjectDetailPage = () => {
           project.shortDescription ||
           `Case study of ${project.title} by Abdulwarith.`
         }
+        url={`https://www.enigmare.xyz/projects/${project.id}`}
+        image={project.image}
       />
       <ProjectDetail project={project} onClose={() => navigate("/")} />
     </>

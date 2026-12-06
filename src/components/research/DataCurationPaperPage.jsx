@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Download, FileDown, Copy, Check, ShieldCheck, Flame, Cpu, BookOpen, Layers } from "lucide-react";
 import SEO from "../common/SEO";
 
@@ -18,7 +18,6 @@ const SECTIONS = [
 ];
 
 const DataCurationPaperPage = () => {
-  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState("abstract");
   const [readingProgress, setReadingProgress] = useState(0);
@@ -600,7 +599,7 @@ const DataCurationPaperPage = () => {
               <div className="pt-2 flex items-center space-x-3">
                 <Link
                   to="/technical-reports/nylon-tokenizer"
-                  className="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-2 shadow-xs"
+                  className="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-2 shadow-sm"
                 >
                   <span>Read Technical Report No. 01</span>
                   <span>→</span>

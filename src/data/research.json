@@ -11,15 +11,15 @@
       {
         "name": "Abdulwahab Abdulwarith",
         "affiliation": "Enigmare AI Research",
-        "email": "abdulwarith@noteiq.live"
+        "email": "hello@enigmare.xyz"
       }
     ],
     "abstract": "In compact autoregressive language models (<= 1.5B parameters), representational capacity is a strictly bounded resource. We present the Nylon Two-Stage Pretraining Data Curation Architecture, decoupling pretraining into Stage 1 Foundation Forging across 120B high-density tokens and Stage 2 Specialist Annealing across 30B tokens with saturated tool-calling schemas, negative instruction constraints, and an invariant 15% Replay Anchor defense against catastrophic forgetting.",
     "stats": {
       "pages": "14 Pages",
-      "stage1": "120B Tokens (Foundation)",
-      "stage2": "30B Tokens (Annealing)",
-      "replayAnchors": "15.0% Anti-Forgetting",
+      "stage1": "120B Target Spec",
+      "stage2": "30B Anneal Spec",
+      "replayAnchors": "15.0% Replay Anchors",
       "pdfSize": "695 KB"
     },
     "tags": ["Data Curation", "Pretraining", "WSD Schedule", "Annealing", "MinHash LSH", "Replay Anchors", "Systems"],
@@ -38,13 +38,13 @@
       {
         "name": "Abdulwahab Abdulwarith",
         "affiliation": "Enigmare AI Research",
-        "email": "abdulwarith@noteiq.live"
+        "email": "hello@enigmare.xyz"
       }
     ],
     "abstract": "Subword tokenization is a foundational architectural interface in autoregressive language models, dictating the trade-off between sequence length, vocabulary embedding parameter volume, and pretraining data storage. We present Nylon-Tokenizer, an open byte-level Byte-Pair Encoding (BPE) system co-designed around the systems and workload constraints of compact language models (≤ 1.5B parameters). Nylon-Tokenizer combines hardware-aligned token storage at the exact V = 65,536 boundary, domain-aware pretokenization, and affected-sequence BPE induction.",
     "stats": {
       "pages": "18 Pages",
-      "corpus": "120B Tokens",
+      "corpus": "501.2 MB Induction Corpus",
       "format": "uint16 Binary Shards",
       "pdfSize": "707 KB"
     },
@@ -64,7 +64,7 @@
       {
         "name": "Abdulwahab Abdulwarith",
         "affiliation": "Enigmare AI Research",
-        "email": "abdulwarith@noteiq.live"
+        "email": "hello@enigmare.xyz"
       }
     ],
     "abstract": "We release Nylon V1, a 337.96M parameter autoregressive language model pretrained from scratch across 5.36 billion tokens on dual NVIDIA GeForce RTX 5090 GPUs in 34h 22m. The model sustained 41,161 tokens/sec throughput over 155,441 steps, converging to a validation loss of 2.1804 (8.8498 perplexity). We subsequently align the checkpoint through a 2-stage post-training pipeline: Supervised Fine-Tuning (SFT) over 283.7M tokens (validation perplexity 3.0042) and Direct Preference Optimization (DPO, beta=0.1) across 8,841 steps, yielding open-weights deployed via Ollama and Hugging Face.",

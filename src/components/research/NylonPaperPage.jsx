@@ -268,7 +268,7 @@ const NylonPaperPage = () => {
             <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-sm text-gray-600">
               <div>
                 <p className="font-bold text-black text-sm">Abdulwahab Abdulwarith</p>
-                <p className="text-xs text-gray-500 font-mono">Enigmare AI Research · abdulwarith@noteiq.live</p>
+                <p className="text-xs text-gray-500 font-mono">Enigmare AI Research · hello@enigmare.xyz</p>
               </div>
               <div className="text-left sm:text-right text-xs font-mono text-gray-400">
                 <p>September 2026 · Target: Nylon 1.35B</p>
@@ -1143,7 +1143,7 @@ Output: Ordered merge list M; Final vocabulary V
               <div className="pt-2 flex items-center space-x-3">
                 <Link
                   to="/technical-reports/nylon-data-curation"
-                  className="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-2 shadow-xs"
+                  className="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-2 shadow-sm"
                 >
                   <span>Read Technical Report No. 02</span>
                   <span>→</span>

@@ -18,10 +18,10 @@ const SimpleHeader = () => {
 
   const navItems = [
     { name: "Projects", href: isHome ? "#projects" : "/#projects" },
-    { name: "Technical Reports", href: "/technical-reports" },
+    { name: "Technical Reports", to: "/technical-reports" },
     { name: "Capabilities", href: isHome ? "#capabilities" : "/#capabilities" },
-    { name: "About", href: isHome ? "#about" : "/#about" },
-    { name: "Contact", href: isHome ? "#contact" : "/#contact" }
+    { name: "Experience", href: isHome ? "#experience" : "/#experience" },
+    { name: "About", href: isHome ? "#about" : "/#about" }
   ];
 
   return (
@@ -44,15 +44,25 @@ const SimpleHeader = () => {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-8">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="text-xs font-semibold text-gray-500 hover:text-black transition-colors uppercase tracking-wider"
-            >
-              {item.name}
-            </a>
-          ))}
+          {navItems.map((item) =>
+            item.to ? (
+              <Link
+                key={item.name}
+                to={item.to}
+                className="text-xs font-semibold text-gray-500 hover:text-black transition-colors uppercase tracking-wider"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-xs font-semibold text-gray-500 hover:text-black transition-colors uppercase tracking-wider"
+              >
+                {item.name}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="flex items-center space-x-3">
@@ -77,16 +87,27 @@ const SimpleHeader = () => {
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
         <div className="md:hidden mt-2 bg-white/95 backdrop-blur-2xl border border-gray-200/70 rounded-2xl p-6 shadow-lg flex flex-col space-y-4">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="text-xs font-bold text-gray-600 hover:text-black uppercase tracking-wider py-1 border-b border-gray-50"
-            >
-              {item.name}
-            </a>
-          ))}
+          {navItems.map((item) =>
+            item.to ? (
+              <Link
+                key={item.name}
+                to={item.to}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xs font-bold text-gray-600 hover:text-black uppercase tracking-wider py-1 border-b border-gray-50"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xs font-bold text-gray-600 hover:text-black uppercase tracking-wider py-1 border-b border-gray-50"
+              >
+                {item.name}
+              </a>
+            )
+          )}
           <a
             href={isHome ? "#contact" : "/#contact"}
             onClick={() => setIsMenuOpen(false)}

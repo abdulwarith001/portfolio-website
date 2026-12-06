@@ -2,9 +2,9 @@
   {
     "id": "nylon-v1",
     "title": "Nylon V1 (338M)",
-    "category": "Foundation Model · Open Weights",
-    "shortDescription": "Compact autoregressive language model pretrained from scratch on 5.36B tokens and aligned with SFT and DPO, runnable locally via Ollama.",
-    "pipeline": "5.36B Tokens → 2× RTX 5090 (<$100) → SFT/DPO → Ollama",
+    "category": "AI Infrastructure · Foundation Model",
+    "shortDescription": "End-to-end 338M-parameter autoregressive language model pretrained from scratch on 5.36B tokens, aligned via SFT and DPO, and released as open weights runnable locally via Ollama.",
+    "pipeline": "5.36B Tokens → 2× RTX 5090 (<$100) → SFT / DPO → GGUF & Ollama",
     "platforms": ["Overview"],
     "image": "/images/nylon-v1.png",
     "isFeaturedModel": true,
@@ -13,6 +13,30 @@
     "parameters": "337.96M Parameters",
     "contextLength": "2,048 Tokens",
     "computeCost": "< $100 Total Compute (2× RTX 5090)",
+    "problemObjective": "Build and validate a complete, reproducible language model training stack from first principles under a strict sub-$100 compute budget—covering custom tokenization, multi-GPU pretraining, post-training alignment, and local GGUF deployment.",
+    "contribution": "Independently designed and implemented the transformer architecture, distributed PyTorch training harness, data preprocessing pipeline, SFT and DPO post-training runs, and GGUF export/publishing workflow.",
+    "architectureDecisions": [
+      "Configured a 24-layer Pre-LayerNorm GPT-2 decoder stack (337.96M parameters, 1,024 hidden dim, 16 attention heads, 4,096 MLP dim) with tied input/output embeddings and PyTorch 2.8 FlashAttention (SDPA).",
+      "Engineered a dual-GPU training harness across 2× RTX 5090 GPUs (31.36 GB VRAM each) using AdamW, WarmupCosine decay (1e-4 → 3e-5), gradient clipping at 1.0, and 16-step effective gradient accumulation.",
+      "Separated alignment into Supervised Fine-Tuning (SFT) on 283.7M tokens of curated dialogue and code followed by Direct Preference Optimization (DPO, beta = 0.1) for concise, actionable outputs.",
+      "Co-designed the next-generation Nylon-Tokenizer strictly at V = 65,536 for native uint16 binary shard serialization and documented the two-stage data curation protocol for future scaling."
+    ],
+    "evidenceResults": [
+      "Completed Base Pretraining: 5.36B tokens (5.09B train / 162M val) in 34h 22m at 41,161.5 tokens/sec across 155,441 steps, reaching 2.1804 validation loss (8.8498 perplexity) for under $100 compute.",
+      "Completed SFT Alignment: 283.7M tokens across 4,329 steps in 2h 44m (28,793.5 tokens/sec), reaching 1.10 validation loss (3.0042 perplexity).",
+      "Completed DPO Alignment: 8,841 optimization steps in 1h 02m, achieving 0.6447 eval DPO loss, 64.0% eval accuracy, and a 1.1143 reward margin.",
+      "Published open weights in GGUF format on Hugging Face (enigmare/nylon-v1), runnable locally via Ollama."
+    ],
+    "roadmapStatus": {
+      "completed": [
+        "Nylon V1 (338M) full pretraining on 5.36B tokens, SFT (283.7M tokens), DPO alignment, and public GGUF/Ollama release.",
+        "Nylon-Tokenizer (Technical Report No. 01): hardware-aligned V = 65,536 byte-level BPE with domain-aware pretokenization and inverted pair-index induction (65,266 merges over 501.2 MB in 52.79s).",
+        "Two-Stage Pretraining Data Curation architecture (Technical Report No. 02): declarative data pipeline specification with 15% replay anchor anti-forgetting design."
+      ],
+      "planned": [
+        "Next Planned Experiment (Not Yet Trained): Scaling pretraining to a 1.3B-parameter compact language model using the completed V = 65,536 uint16 tokenizer and the Two-Stage Data Curation protocol (120B foundation + 30B specialist annealing target design)."
+      ]
+    },
     "architectureSpecs": {
       "modelArchitecture": "GPT-2 Decoder Stack (Pre-LayerNorm)",
       "totalParameters": "337,963,008 (337.96M)",
@@ -59,8 +83,8 @@
       }
     ],
     "engineeringHighlights": [
-      "Pretrained a 337.96M parameter GPT-2 stack on 5.36B tokens across 2× RTX 5090s for under $100 compute budget (41.1k tok/s).",
-      "Aligned via SFT (val PPL 3.00) and DPO; released quantized GGUF weights runnable locally via Ollama."
+      "Completed: Pretrained a 338M GPT-2 stack on 5.36B tokens across 2× RTX 5090s for <$100 (41.1k tok/s), aligned via SFT (val PPL 3.00) & DPO, and released GGUF weights on Hugging Face / Ollama.",
+      "Next Planned: 1.3B-parameter training run applying the completed V = 65,536 uint16 tokenizer and two-stage data curation protocol."
     ],
     "whatWasDone": [
       "Architected the Nylon V1 model spec: 24-layer Pre-LayerNorm transformer with 16 attention heads, 1024 hidden dimension, 4096 MLP dimension, tied input/output embeddings, and PyTorch 2.8 FlashAttention (SDPA).",
@@ -71,27 +95,25 @@
       "Exported model weights to GGUF format and published to the Hugging Face Hub under enigmare/nylon-v1."
     ],
     "technologies": [
-      "Foundation Models",
-      "Pretraining",
       "PyTorch",
-      "RTX 5090 Clusters",
+      "Foundation Models",
       "FlashAttention",
-      "SFT Alignment",
-      "DPO",
+      "SFT & DPO",
+      "Byte-Level BPE",
       "GGUF",
       "Ollama",
       "Hugging Face"
     ],
     "links": {
       "huggingFace": "https://huggingface.co/enigmare/nylon-v1",
-      "ollama": "https://huggingface.co/enigmare/nylon-v1",
-      "paper": "/technical-reports/nylon-tokenizer"
+      "paper": "/technical-reports/nylon-tokenizer",
+      "dataReport": "/technical-reports/nylon-data-curation"
     }
   },
   {
     "id": "nylon",
     "title": "Nylon-Tokenizer",
-    "category": "AI Systems · Subword Tokenization · Technical Report",
+    "category": "AI Infrastructure · Subword Tokenization · Technical Report",
     "shortDescription": "Hardware-aligned byte-level BPE with domain-aware pretokenization for compact language models.",
     "pipeline": "501.2 MB Multi-Domain Corpus → Domain Pretokenization Regex → Inverted Pair Index (52.79s) → V=65,536 uint16 Shards",
     "platforms": ["Python / Systems Research"],
@@ -129,18 +151,29 @@
   {
     "id": "paypaxe",
     "title": "Paypaxe",
-    "category": "Fintech · Web · Mobile",
-    "shortDescription": "Financial platform with automated PAYE calculations, digital wallet infrastructure, and cooperative savings.",
-    "pipeline": "PAYE calculation → savings logic → API → mobile client",
+    "category": "Fintech · Backend & Mobile",
+    "shortDescription": "Production fintech platform automating Nigerian SME payroll, statutory PAYE tax calculation, digital wallets, and cooperative savings.",
+    "pipeline": "PAYE tax engine → ledger & savings APIs → React Native client",
     "platforms": ["Web", "Mobile"],
     "images": {
       "web": "/images/paypaxe.png",
       "mobile": "/images/paypaxe-app.png"
     },
     "image": "/images/paypaxe.png",
+    "problemObjective": "Nigerian SMEs and individuals often rely on manual spreadsheets for statutory PAYE payroll compliance and informal rotating group savings (Esusu/Ajo), leading to calculation errors and ledger discrepancies.",
+    "contribution": "Built the statutory PAYE tax calculation engine, integrated it into Node.js/MongoDB backend services, developed the cooperative savings module, and engineered the cross-platform React Native (Expo) mobile client.",
+    "architectureDecisions": [
+      "Encapsulated Nigerian statutory PAYE tax rules and compliance deductions into a deterministic backend calculation engine integrated with salary disbursement workflows.",
+      "Built the Esusu/Ajo cooperative savings module with automated ledger reconciliation to keep group contributions and payouts consistent.",
+      "Engineered the React Native mobile client with biometric authentication, synchronized application state, and offline-ready financial views."
+    ],
+    "evidenceResults": [
+      "Production web platform live at paypaxe.com and mobile application published on the Google Play Store.",
+      "Optimized mobile app performance and reduced load times by 30%."
+    ],
     "engineeringHighlights": [
-      "Built the PAYE calculation engine and integrated it into the platform's backend services.",
-      "Built the React Native client with biometric authentication and synchronized application state."
+      "Engineered the statutory PAYE tax calculation engine and cooperative savings ledger reconciliation in Node.js and MongoDB.",
+      "Shipped the React Native mobile client with biometric authentication to Google Play and reduced mobile load times by 30%."
     ],
     "whatWasDone": [
       "Architected a unified fintech platform enabling SMEs and individuals to manage payroll, cooperative savings, and digital wallet balances.",
@@ -167,17 +200,28 @@
   {
     "id": "nova",
     "title": "Nova Agent",
-    "category": "AI · Autonomous Systems · npm",
-    "shortDescription": "High-performance local reasoning engine with continuous OODA loop self-correction and parallel execution.",
-    "pipeline": "OODA loop → tool execution → memory → recovery",
+    "category": "AI Infrastructure · CLI & Runtime",
+    "shortDescription": "Open-source local autonomous agent runtime with a continuous OODA self-correction loop, parallel worker-thread execution, and persistent Markdown memory.",
+    "pipeline": "OODA loop → Piscina worker threads → tool execution → Markdown memory",
     "platforms": ["CLI / Node.js"],
     "images": {
       "default": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80"
     },
     "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "problemObjective": "Local autonomous agents frequently stall on single tool failures or block on sequential I/O when orchestrating multi-step scripting, browsing, and API workflows.",
+    "contribution": "Designed and built the Node.js agent runtime, OODA recovery loop, parallel worker-thread pool, Markdown persistence layer, CLI, and WebSocket server, and published it as an open-source npm package.",
+    "architectureDecisions": [
+      "Implemented a continuous OODA (Observe, Orient, Decide, Act) control loop so the runtime inspects tool failures and adapts execution plans instead of terminating on first error.",
+      "Offloaded concurrent browsing, scripting, and API calls to Node.js worker threads managed via Piscina to avoid blocking the main orchestration loop.",
+      "Designed a Markdown-first persistent memory store for human-inspectable long-term goals and execution history, exposed over both CLI and WebSocket interfaces."
+    ],
+    "evidenceResults": [
+      "Published as an open-source npm package (novaa-agent) with full source code on GitHub.",
+      "Supports parallel multi-tool execution via Piscina worker threads and external client integrations via WebSocket and Telegram API."
+    ],
     "engineeringHighlights": [
-      "Implemented continuous OODA (Observe, Orient, Decide, Act) loop for real-time task self-correction.",
-      "Engineered parallel task execution using Node.js worker threads and Piscina."
+      "Built a continuous OODA self-correction loop for automated recovery on multi-step tool failures.",
+      "Engineered parallel execution via Node.js worker threads (Piscina), persistent Markdown memory, and published as an open-source npm package."
     ],
     "whatWasDone": [
       "Built a high-performance autonomous agent capable of executing complex multi-step workflows locally with minimal supervision.",
@@ -203,17 +247,28 @@
   {
     "id": "openlaw",
     "title": "OpenLaw",
-    "category": "AI · RAG · Legal",
-    "shortDescription": "The first AI assistant dedicated strictly to the Nigerian Constitution with verified section citations.",
-    "pipeline": "Document ingestion → embeddings → retrieval → grounded answer",
+    "category": "AI · RAG · Legal Tech",
+    "shortDescription": "Citation-grounded AI legal assistant built for the Nigerian Constitution with vector retrieval across 320+ sections and localized voice synthesis.",
+    "pipeline": "Constitutional ingestion → Pinecone embeddings → grounded RAG → streaming + voice",
     "platforms": ["Web"],
     "images": {
       "default": "/images/openlaw.png"
     },
     "image": "/images/openlaw.png",
+    "problemObjective": "General-purpose LLMs frequently hallucinate or misquote statutory law, making it difficult for citizens and researchers to get accurate answers grounded in the Nigerian Constitution.",
+    "contribution": "Built the full-stack Next.js application, constitutional chunking and Pinecone indexing pipeline, citation-enforced retrieval workflow, streaming chat UI, and YarnGPT voice integration.",
+    "architectureDecisions": [
+      "Structured and indexed 320+ individual sections of the Nigerian Constitution in Pinecone so retrieval maps directly to verifiable section numbers.",
+      "Constrained generation prompts to retrieved constitutional context and surfaced explicit section citations in the Next.js streaming interface for user inspection.",
+      "Integrated YarnGPT for localized Nigerian voice synthesis to make constitutional answers accessible via audio."
+    ],
+    "evidenceResults": [
+      "Indexed 320+ constitutional sections with section-level citation grounding and localized audio playback.",
+      "Deployed publicly at openlaw.live with open-source codebase on GitHub."
+    ],
     "engineeringHighlights": [
-      "Indexed 320+ constitutional sections with strict semantic retrieval and verified citations.",
-      "Integrated localized voice synthesis via YarnGPT for natural audio responses."
+      "Indexed 320+ sections of the Nigerian Constitution in Pinecone with section-level citation grounding.",
+      "Built the streaming Next.js interface and integrated YarnGPT for localized Nigerian voice responses."
     ],
     "whatWasDone": [
       "Pioneered a specialized legal retrieval-augmented generation (RAG) system dedicated strictly to constitutional law.",
@@ -237,18 +292,28 @@
   {
     "id": "noteiq",
     "title": "NoteIQ",
-    "category": "AI · Education · Mobile",
-    "shortDescription": "AI-powered study platform transforming raw notes, documents, and lecture audio into structured learning material.",
-    "pipeline": "Audio capture → Whisper transcription → LLM synthesis → study cards",
+    "category": "Full-Stack · AI · Mobile",
+    "shortDescription": "AI study platform converting lecture audio, PDFs, and raw notes into structured summaries, quizzes, and spaced-repetition flashcards.",
+    "pipeline": "Audio / PDF ingest → Whisper transcription → RAG & LLM synthesis → study sets",
     "platforms": ["Web", "Mobile"],
     "images": {
       "web": "/images/noteiq.png",
       "mobile": "/images/noteiq-app.png"
     },
     "image": "/images/noteiq.png",
+    "problemObjective": "Students spend significant time manually transcribing lectures and turning dense PDFs into active-recall study material across web and mobile devices.",
+    "contribution": "Founded NoteIQ and engineered the document/audio processing RAG pipeline, Node.js backend, credit-based Paystack billing integration, web app, and React Native (Expo) companion mobile app.",
+    "architectureDecisions": [
+      "Combined Whisper AI transcription with a custom document RAG and OpenAI synthesis pipeline to generate summaries, quizzes, and spaced-repetition flashcards.",
+      "Implemented credit-based billing via Paystack to meter compute-heavy audio transcription and document processing workloads.",
+      "Built a React Native & Expo companion mobile app with audio capture and on-device study reminders synced with the web platform."
+    ],
+    "evidenceResults": [
+      "Live web application at noteiq.live and companion mobile app published on the Google Play Store."
+    ],
     "engineeringHighlights": [
-      "Built automated quiz, summary, and flashcard generation pipeline using OpenAI LLMs.",
-      "Engineered low-latency lecture voice transcription and mobile study companion using React Native."
+      "Architected a custom RAG, Whisper transcription, and LLM synthesis pipeline with Paystack credit-based billing.",
+      "Shipped cross-platform web and React Native (Google Play) applications end-to-end."
     ],
     "whatWasDone": [
       "Founded and built an educational platform that converts unstructured notes, PDFs, and audio recordings into clean, active-recall study sets.",
@@ -273,19 +338,62 @@
     }
   },
   {
+    "id": "money-wrapped",
+    "title": "MoneyWrapped",
+    "category": "Fintech · Client-Side Analytics",
+    "shortDescription": "100% on-device financial year-in-review web app turning bank statements (PDF, CSV, Excel) into an animated 10-slide interactive story and shareable PNG poster.",
+    "pipeline": "PDF / CSV / XLSX upload → on-device bank parser → local analytics → 10-slide story & PNG card",
+    "platforms": ["Web"],
+    "problemObjective": "Users want an engaging annual breakdown of their personal spending without uploading sensitive bank statements or financial history to third-party servers.",
+    "contribution": "Built the TypeScript/Vite client-side web application, calibrated Nigerian bank PDF parsers (including in-browser unlocking for password-protected PDFs), universal CSV/Excel column mapper, local analytics engine, 10-slide 9:16 story player, Web Audio API sound effects, and downloadable PNG share card.",
+    "architectureDecisions": [
+      "Executed all statement parsing, transaction categorization, and analytics 100% on-device in the browser so bank statements never leave the user's machine.",
+      "Built calibrated PDF parsers for OPay, Kuda Bank, and UBA (including in-browser unlocking for password-protected PDFs), alongside automatic bank detection and an interactive CSV/Excel column mapper for universal statement support.",
+      "Engineered a 9:16 10-slide story player with interactive quizzes, 12-month spending rhythm, small-spend leak detection, bundled studio MP3 tracks with 1-tap cycling, Web Audio API sound effects, and 4 PNG poster themes featuring a privacy toggle to hide exact amounts."
+    ],
+    "evidenceResults": [
+      "Live web application at money-wrapped.enigmare.xyz with full open-source codebase on GitHub.",
+      "Zero server-side statement storage: 100% client-side parsing and analytics across PDF, CSV, and Excel inputs."
+    ],
+    "engineeringHighlights": [
+      "Built 100% on-device bank statement parsing calibrated for OPay, Kuda, and UBA (including password-protected PDFs) plus a universal CSV/Excel column mapper.",
+      "Engineered a 10-slide interactive 9:16 story player with Web Audio API effects and 4 privacy-aware PNG share card themes."
+    ],
+    "whatWasDone": [
+      "Built calibrated on-device PDF parsers for OPay, Kuda Bank, and UBA (including password-protected PDFs) plus automatic bank detection and an interactive CSV/Excel column mapper.",
+      "Engineered a 9:16 10-slide interactive story player featuring quizzes, top recipients, 12-month spending rhythm, category breakdown, small-spend leaks, peak alerts, Money Age reveal, and an interactive press-and-hold persona finale.",
+      "Integrated bundled studio MP3 tracks with 1-tap cycling and Web Audio API tactile sound effects.",
+      "Built 4 downloadable PNG share card themes with a privacy toggle to hide exact monetary amounts before saving."
+    ],
+    "technologies": ["TypeScript", "Vite", "Client-Side Parsing", "PDF / CSV / XLSX", "Web Audio API"],
+    "links": {
+      "live": "https://money-wrapped.enigmare.xyz/",
+      "github": "https://github.com/abdulwarith001/money-wrapped"
+    }
+  },
+  {
     "id": "movieverse",
     "title": "MovieVerse",
-    "category": "AI Discovery",
-    "shortDescription": "Thematic movie discovery engine using Groq and Llama 3.3 for natural language cinematic exploration.",
-    "pipeline": "Natural language query → thematic vector match → TMDB re-ranking",
+    "category": "Full-Stack · AI Discovery",
+    "shortDescription": "Thematic movie discovery engine using Groq and Llama 3.3 for natural-language semantic search and hybrid TMDB re-ranking.",
+    "pipeline": "Natural-language query → Groq Llama 3.3 → hybrid TMDB re-ranking",
     "image": "/images/movieverse.png",
+    "problemObjective": "Traditional keyword search struggles when users want films by mood, emotional tone, or complex narrative themes rather than exact titles.",
+    "contribution": "Built the Next.js full-stack app, Groq Llama 3.3 query interpretation pipeline, and hybrid re-ranking logic combining semantic relevance with TMDB rating metadata.",
+    "architectureDecisions": [
+      "Used Groq LPU inference with Llama 3.3 to keep natural-language query parsing responsive.",
+      "Designed a hybrid re-ranking step combining semantic thematic match with TMDB film ratings and metadata."
+    ],
+    "evidenceResults": [
+      "Deployed live at movieverse.pxxl.click with source code available on GitHub."
+    ],
     "engineeringHighlights": [
       "Replaced keyword matching with semantic thematic search powered by Llama 3.3 on Groq.",
-      "Built real-time re-ranking combining TMDB metadata with query embeddings."
+      "Built real-time re-ranking combining TMDB metadata with query interpretation."
     ],
     "whatWasDone": [
       "Engineered a semantic movie discovery platform allowing users to search by emotional tone, complex themes, and descriptive narrative.",
-      "Leveraged Groq LPU inference with Llama 3.3 for sub-100ms query interpretation.",
+      "Leveraged Groq LPU inference with Llama 3.3 for fast query interpretation.",
       "Designed a hybrid re-ranking algorithm combining vector relevance with film rating scores."
     ],
     "technologies": ["Next.js", "Groq SDK", "Llama 3.3", "TMDB API", "TypeScript"],
@@ -297,13 +405,22 @@
   {
     "id": "luckywho",
     "title": "Luckywho",
-    "category": "Digital Raffles & Ledgers",
-    "shortDescription": "High-concurrency digital raffle platform with verifiable randomness and transactional auditability.",
-    "pipeline": "Ticket purchase → high-concurrency ledger → Ngozi sequence draw",
+    "category": "Backend · Ledgers & Concurrency",
+    "shortDescription": "High-concurrency digital raffle backend with transactional wallet ledgers and deterministic, verifiable draw randomness.",
+    "pipeline": "Ticket purchase → high-concurrency ledger → verifiable draw audit",
     "image": "/images/luckywho.png",
+    "problemObjective": "Digital raffle platforms face race conditions during traffic spikes and require transparent, auditable draw mechanics and financial ledgers.",
+    "contribution": "Architected and built the Node.js/Express/MongoDB backend ticketing engine, wallet ledger system, and deterministic draw implementation (Ngozi sequence).",
+    "architectureDecisions": [
+      "Designed the wallet and ticketing engine to handle concurrent ticket purchases safely without race conditions.",
+      "Implemented the NGOZI SEQUENCE algorithm for deterministic, verifiable randomness paired with complete transactional audit trails."
+    ],
+    "evidenceResults": [
+      "Supported concurrent participant draws with full transactional ledger auditability in production at luckywho.ng."
+    ],
     "engineeringHighlights": [
-      "Architected backend ticketing engine handling concurrent participant draws with ledger integrity.",
-      "Implemented the NGOZI SEQUENCE algorithm for deterministic, cryptographically verifiable randomness."
+      "Architected backend ticketing and wallet ledger engine handling concurrent draws without race conditions.",
+      "Implemented the NGOZI SEQUENCE algorithm for deterministic, verifiable randomness and transactional auditability."
     ],
     "whatWasDone": [
       "Designed the backend architecture for a high-traffic digital raffle competition platform.",
@@ -318,12 +435,21 @@
   {
     "id": "always-secure",
     "title": "Always Secure",
-    "category": "Cybersecurity & Privacy",
-    "shortDescription": "Zero-knowledge password vault with client-side AES-256 encryption and burn-on-read secrets.",
-    "pipeline": "Client AES-256 encrypt → ephemeral Redis store → burn-on-read",
+    "category": "Security · Cryptography",
+    "shortDescription": "Zero-knowledge secret sharing tool with client-side AES-256 encryption via Web Crypto API and burn-on-read Redis storage.",
+    "pipeline": "Client AES-256 encrypt → ephemeral Upstash Redis → burn-on-read",
     "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
+    "problemObjective": "Sharing passwords or credentials over chat or email leaves plaintext secrets persisted on third-party servers indefinitely.",
+    "contribution": "Built the Next.js application, browser-side AES-256 key generation and encryption workflow using Web Crypto API, and ephemeral Upstash Redis burn-on-read backend.",
+    "architectureDecisions": [
+      "Performed AES-256 key generation and encryption exclusively in the browser via the native Web Crypto API so the server never receives plaintext or decryption keys.",
+      "Backed ephemeral storage with Upstash Redis to automatically delete encrypted payloads immediately after first read."
+    ],
+    "evidenceResults": [
+      "Zero plaintext server exposure by design; full open-source implementation published on GitHub."
+    ],
     "engineeringHighlights": [
-      "Implemented client-side AES-256 encryption using Web Crypto API before data leaves browser.",
+      "Implemented client-side AES-256 encryption using Web Crypto API before data leaves the browser.",
       "Engineered burn-on-read persistence layer with Upstash Redis for single-access secret sharing."
     ],
     "whatWasDone": [

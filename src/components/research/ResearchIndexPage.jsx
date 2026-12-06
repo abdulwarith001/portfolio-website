@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Download, ArrowRight, Layers, FileText, CheckCircle2, ExternalLink } from "lucide-react";
+import { Download, ArrowRight, ExternalLink } from "lucide-react";
 import SEO from "../common/SEO";
 import researchData from "../../data/research.json";
 
@@ -66,8 +66,8 @@ const ResearchIndexPage = () => {
             Enigmare AI Research
           </span>
           <a
-            href="mailto:abdulwarith@noteiq.live"
-            className="px-3.5 py-1.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all shadow-xs"
+            href="mailto:hello@enigmare.xyz"
+            className="px-3.5 py-1.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all shadow-sm"
           >
             Contact
           </a>
@@ -95,7 +95,7 @@ const ResearchIndexPage = () => {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-gray-600 bg-white border border-gray-200 p-3 rounded-2xl shadow-xs">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-gray-600 bg-white border border-gray-200 p-3 rounded-2xl shadow-sm">
               <div className="px-2 py-1">
                 <span className="font-bold text-black">2</span> Reports
               </div>
@@ -105,7 +105,7 @@ const ResearchIndexPage = () => {
               </div>
               <span className="text-gray-300">·</span>
               <div className="px-2 py-1">
-                <span className="font-bold text-black">120B+</span> Tokens
+                <span className="font-bold text-black">5.36B</span> Pretrained Tokens
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ const ResearchIndexPage = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeCategory === cat
-                  ? "bg-black text-white shadow-xs"
+                  ? "bg-black text-white shadow-sm"
                   : "bg-white text-gray-600 border border-gray-200/80 hover:border-black hover:text-black"
               }`}
             >
@@ -130,7 +130,7 @@ const ResearchIndexPage = () => {
 
         {/* Reports Grid (2 Columns on Desktop) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredPapers.map((paper, idx) => {
+          {filteredPapers.map((paper) => {
             const isExternal = paper.readUrl?.startsWith("http");
             const reportBadge = paper.id === "nylon-tokenizer" 
               ? "Report No. 01" 
@@ -141,7 +141,7 @@ const ResearchIndexPage = () => {
             return (
               <article
                 key={paper.id}
-                className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-xs hover:shadow-md hover:border-gray-300 transition-all group"
+                className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md hover:border-gray-300 transition-all group"
               >
                 {/* Top Badge & Date */}
                 <div className="space-y-4">
@@ -159,19 +159,24 @@ const ResearchIndexPage = () => {
 
                   {/* Title & Subtitle */}
                   <div className="space-y-2">
-                    <h2
-                      onClick={() => {
-                        if (paper.readUrl) {
-                          if (isExternal) {
-                            window.open(paper.readUrl, "_blank", "noopener,noreferrer");
-                          } else {
-                            navigate(paper.readUrl);
-                          }
-                        }
-                      }}
-                      className="text-xl sm:text-2xl font-black tracking-tight text-black group-hover:text-gray-700 transition-colors cursor-pointer leading-snug"
-                    >
-                      {paper.title}
+                    <h2 className="text-xl sm:text-2xl font-black tracking-tight text-black leading-snug">
+                      {isExternal ? (
+                        <a
+                          href={paper.readUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group-hover:text-gray-700 transition-colors focus-visible:outline-none focus-visible:underline"
+                        >
+                          {paper.title}
+                        </a>
+                      ) : (
+                        <Link
+                          to={paper.readUrl}
+                          className="group-hover:text-gray-700 transition-colors focus-visible:outline-none focus-visible:underline"
+                        >
+                          {paper.title}
+                        </Link>
+                      )}
                     </h2>
 
                     <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
@@ -231,7 +236,7 @@ const ResearchIndexPage = () => {
                             navigate(paper.readUrl);
                           }
                         }}
-                        className="px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-1.5 shadow-xs"
+                        className="px-4 py-2 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-1.5 shadow-sm"
                       >
                         <span>{isExternal ? "Hugging Face" : "Read"}</span>
                         {isExternal ? <ExternalLink size={12} /> : <ArrowRight size={13} />}

@@ -5,6 +5,7 @@ import SimpleHero from "./SimpleHero";
 import SimpleProjects from "./SimpleProjects";
 import SkillsCapabilities from "./SkillsCapabilities";
 import SimpleAbout from "./SimpleAbout";
+import SimpleExperience from "./SimpleExperience";
 import SimpleContact from "./SimpleContact";
 import SimpleFooter from "./SimpleFooter";
 import SEO from "../common/SEO";
@@ -27,13 +28,14 @@ const SimpleWebsite = () => {
     >
       <SEO
         title="Abdulwarith | Software Engineer"
-        description="Software engineer focused on AI systems, backend infrastructure, and cross-platform mobile products."
+        description="Software Engineer building backend systems, AI infrastructure, and production web and mobile applications."
       />
       <SimpleHeader />
       <main>
         <SimpleHero />
         <SimpleProjects onProjectSelect={handleProjectSelect} />
         <SkillsCapabilities onProjectSelect={handleProjectSelect} />
+        <SimpleExperience />
         <SimpleAbout />
         <SimpleContact />
       </main>

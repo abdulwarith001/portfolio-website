@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 
+const CHARACTERS = "ENIGMARE".split("");
+
 const SimpleFooter = () => {
   const [isHoveringText, setIsHoveringText] = useState(false);
   const textRef = useRef(null);
@@ -9,8 +11,6 @@ const SimpleFooter = () => {
   const isHoveringRef = useRef(false);
   const requestRef = useRef(null);
 
-  const characters = "ENIGMARE".split("");
-
   const updateCharacterDOM = useCallback(() => {
     if (!textRef.current) return;
     const textRect = textRef.current.getBoundingClientRect();
@@ -19,7 +19,7 @@ const SimpleFooter = () => {
     const smoothX = smoothMousePosRef.current.x;
     const smoothY = smoothMousePosRef.current.y;
 
-    characters.forEach((_, i) => {
+    CHARACTERS.forEach((_, i) => {
       const el = charRefs.current[i];
       if (!el) return;
 
@@ -50,14 +50,7 @@ const SimpleFooter = () => {
       el.style.webkitTextFillColor = "transparent";
       el.style.color = "transparent";
     });
-  }, [characters]);
-
-  useEffect(() => {
-    isHoveringRef.current = isHoveringText;
-    if (!isHoveringText) {
-      updateCharacterDOM();
-    }
-  }, [isHoveringText, updateCharacterDOM]);
+  }, []);
 
   const handleMouseMove = (e) => {
     if (!textRef.current) return;
@@ -69,29 +62,37 @@ const SimpleFooter = () => {
   };
 
   useEffect(() => {
+    isHoveringRef.current = isHoveringText;
+
+    if (!isHoveringText) {
+      updateCharacterDOM();
+      return undefined;
+    }
+
     const loop = () => {
-      if (isHoveringRef.current) {
-        smoothMousePosRef.current = {
-          x:
-            smoothMousePosRef.current.x +
-            (mousePosRef.current.x - smoothMousePosRef.current.x) * 0.15,
-          y:
-            smoothMousePosRef.current.y +
-            (mousePosRef.current.y - smoothMousePosRef.current.y) * 0.15,
-        };
-        updateCharacterDOM();
-      }
+      smoothMousePosRef.current = {
+        x:
+          smoothMousePosRef.current.x +
+          (mousePosRef.current.x - smoothMousePosRef.current.x) * 0.15,
+        y:
+          smoothMousePosRef.current.y +
+          (mousePosRef.current.y - smoothMousePosRef.current.y) * 0.15,
+      };
+      updateCharacterDOM();
       requestRef.current = requestAnimationFrame(loop);
     };
 
     requestRef.current = requestAnimationFrame(loop);
     return () => {
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+        requestRef.current = null;
+      }
     };
-  }, [updateCharacterDOM]);
+  }, [isHoveringText, updateCharacterDOM]);
 
   return (
-    <footer className="relative bg-white text-black pt-16 pb-0 px-6 overflow-hidden border-t border-gray-100 min-h-[35vh] flex flex-col items-center justify-between">
+    <footer className="relative bg-white text-black pt-16 pb-12 md:pb-0 px-6 overflow-hidden border-t border-gray-100 md:min-h-[35vh] flex flex-col items-center justify-between">
       {/* Background Dotted Pattern */}
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -125,7 +126,7 @@ const SimpleFooter = () => {
             color: "rgba(0, 0, 0, 0.05)",
           }}
         >
-          {characters.map((char, i) => (
+          {CHARACTERS.map((char, i) => (
             <span
               key={i}
               ref={(el) => {

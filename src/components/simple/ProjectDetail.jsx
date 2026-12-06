@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 const ProjectDetail = ({ project, onClose }) => {
   const [activeTab, setActiveTab] = useState(() => {
@@ -100,6 +101,17 @@ const ProjectDetail = ({ project, onClose }) => {
                   <span>↗</span>
                 </a>
               )}
+              {project.links?.live && (
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all flex items-center space-x-1.5"
+                >
+                  <span>Visit Live</span>
+                  <span>↗</span>
+                </a>
+              )}
               {project.links?.playStore && (
                 <a
                   href={project.links.playStore}
@@ -133,16 +145,34 @@ const ProjectDetail = ({ project, onClose }) => {
                   <span>↗</span>
                 </a>
               )}
+              {project.links?.paper && (
+                <Link
+                  to={project.links.paper}
+                  className="px-5 py-2.5 bg-white text-black border border-gray-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-black transition-all flex items-center space-x-1.5"
+                >
+                  <span>Tokenizer Report</span>
+                  <span>→</span>
+                </Link>
+              )}
+              {project.links?.dataReport && (
+                <Link
+                  to={project.links.dataReport}
+                  className="px-5 py-2.5 bg-white text-black border border-gray-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-black transition-all flex items-center space-x-1.5"
+                >
+                  <span>Data Curation Report</span>
+                  <span>→</span>
+                </Link>
+              )}
             </div>
           </div>
 
           {/* Architecture Pipeline Banner */}
           {project.pipeline && (
             <div className="pt-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block mb-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-2">
                 Architecture Pipeline
               </span>
-              <div className="inline-block font-mono text-xs text-gray-800 bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-lg">
+              <div className="inline-block max-w-full break-words font-mono text-xs text-gray-800 bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-lg">
                 {project.pipeline}
               </div>
             </div>
@@ -174,37 +204,113 @@ const ProjectDetail = ({ project, onClose }) => {
         {/* Narrative & Technical Execution */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-8 space-y-8">
-            {project.engineeringHighlights && (
-              <div className="space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                  Engineering Highlights
-                </h3>
-                <ul className="space-y-2.5">
-                  {project.engineeringHighlights.map((hl, i) => (
-                    <li key={i} className="flex items-start space-x-3 text-base text-gray-800 font-medium">
+            {project.problemObjective && (
+              <div className="space-y-3">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Problem &amp; Objective
+                </h2>
+                <p className="text-base text-gray-800 leading-relaxed">
+                  {project.problemObjective}
+                </p>
+              </div>
+            )}
+
+            {project.contribution && (
+              <div className="space-y-3 pt-4 border-t border-gray-100">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  My Engineering Contribution
+                </h2>
+                <p className="text-base text-gray-700 leading-relaxed">
+                  {project.contribution}
+                </p>
+              </div>
+            )}
+
+            {project.architectureDecisions ? (
+              <div className="space-y-4 pt-4 border-t border-gray-100">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Architecture &amp; Key Technical Decisions
+                </h2>
+                <ul className="space-y-3">
+                  {project.architectureDecisions.map((decision, i) => (
+                    <li key={i} className="flex items-start space-x-3 text-sm md:text-base text-gray-700 leading-relaxed">
                       <span className="w-1.5 h-1.5 rounded-full bg-black mt-2 shrink-0"></span>
-                      <span>{hl}</span>
+                      <span>{decision}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="space-y-4 pt-4">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Detailed Implementation
+                </h2>
+                <ul className="space-y-4">
+                  {(Array.isArray(project.whatWasDone) ? project.whatWasDone : [project.whatWasDone]).map(
+                    (point, i) => (
+                      <li key={i} className="flex items-start space-x-3 text-sm md:text-base text-gray-600 leading-relaxed">
+                        <span className="text-gray-400 mt-0.5 shrink-0">•</span>
+                        <span>{point}</span>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+            )}
+
+            {project.evidenceResults && (
+              <div className="space-y-4 pt-4 border-t border-gray-100">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Measurable Results &amp; Technical Evidence
+                </h2>
+                <ul className="space-y-3">
+                  {project.evidenceResults.map((result, i) => (
+                    <li key={i} className="flex items-start space-x-3 text-sm md:text-base text-gray-800 font-medium leading-relaxed">
+                      <span className="text-emerald-600 font-bold mt-0.5 shrink-0">✓</span>
+                      <span>{result}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
 
-            <div className="space-y-4 pt-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                Detailed Implementation
-              </h3>
-              <ul className="space-y-4">
-                {(Array.isArray(project.whatWasDone) ? project.whatWasDone : [project.whatWasDone]).map(
-                  (point, i) => (
-                    <li key={i} className="flex items-start space-x-3 text-sm md:text-base text-gray-600 leading-relaxed">
-                      <span className="text-gray-300 mt-0.5 shrink-0">•</span>
-                      <span>{point}</span>
-                    </li>
-                  )
-                )}
-              </ul>
-            </div>
+            {/* Completed vs Planned Roadmap (Nylon) */}
+            {project.roadmapStatus && (
+              <div className="space-y-4 pt-6 border-t border-gray-100">
+                <h2 className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                  Project Status: Completed vs. Planned
+                </h2>
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="p-5 bg-emerald-50/40 border border-emerald-200/70 rounded-2xl space-y-3">
+                    <span className="inline-block px-2.5 py-0.5 bg-emerald-700 text-white text-[10px] font-mono font-bold uppercase tracking-wider rounded">
+                      Completed &amp; Verified
+                    </span>
+                    <ul className="space-y-2 text-sm text-gray-800 leading-relaxed">
+                      {project.roadmapStatus.completed.map((item, i) => (
+                        <li key={i} className="flex items-start space-x-2.5">
+                          <span className="text-emerald-700 font-bold shrink-0">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-5 bg-gray-50 border border-gray-200 rounded-2xl space-y-3">
+                    <span className="inline-block px-2.5 py-0.5 bg-gray-900 text-white text-[10px] font-mono font-bold uppercase tracking-wider rounded">
+                      Next Planned Experiment (Not Yet Trained)
+                    </span>
+                    <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
+                      {project.roadmapStatus.planned.map((item, i) => (
+                        <li key={i} className="flex items-start space-x-2.5">
+                          <span className="text-gray-500 font-bold shrink-0">→</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Full Training Stages Breakdown */}
             {project.trainingStages && (
@@ -222,7 +328,7 @@ const ProjectDetail = ({ project, onClose }) => {
                   {project.trainingStages.map((stg, i) => (
                     <div
                       key={i}
-                      className="p-5 bg-gray-50/80 border border-gray-200/80 rounded-2xl space-y-3.5 shadow-2xs"
+                      className="p-5 bg-gray-50/80 border border-gray-200/80 rounded-2xl space-y-3.5 shadow-sm"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200/60 pb-3">
                         <span className="text-base font-bold text-black tracking-tight">
@@ -353,38 +459,42 @@ const ProjectDetail = ({ project, onClose }) => {
         </div>
 
         {/* Media Preview Section */}
-        <div className="space-y-4 pt-8">
-          {project.platforms && project.platforms.length > 1 && (
-            <div className="flex items-center space-x-3 text-xs font-semibold">
-              <span className="text-gray-400">View Platform:</span>
-              {project.platforms.map((plat, i) => (
-                <React.Fragment key={plat}>
-                  {i > 0 && <span className="text-gray-300">·</span>}
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab(plat)}
-                    className={`transition-colors ${
-                      activeTab === plat
-                        ? "text-black font-bold underline underline-offset-4 decoration-2"
-                        : "text-gray-400 hover:text-gray-700"
-                    }`}
-                  >
-                    {plat}
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
+        {currentImage && (
+          <div className="space-y-4 pt-8">
+            {project.platforms && project.platforms.length > 1 && (
+              <div className="flex items-center space-x-3 text-xs font-semibold">
+                <span className="text-gray-400">View Platform:</span>
+                {project.platforms.map((plat, i) => (
+                  <React.Fragment key={plat}>
+                    {i > 0 && <span className="text-gray-300">·</span>}
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab(plat)}
+                      className={`transition-colors ${
+                        activeTab === plat
+                          ? "text-black font-bold underline underline-offset-4 decoration-2"
+                          : "text-gray-400 hover:text-gray-700"
+                      }`}
+                    >
+                      {plat}
+                    </button>
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
 
-          <div className="w-full aspect-[16/10] md:aspect-[2/1] bg-gray-100 rounded-2xl overflow-hidden border border-gray-200">
-            <img
-              key={currentImage}
-              src={currentImage}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
+            <div className="w-full aspect-[16/10] md:aspect-[2/1] bg-gray-100 rounded-2xl overflow-hidden border border-gray-200">
+              <img
+                key={currentImage}
+                src={currentImage}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Bottom Return CTA */}
         <div className="pt-12 text-center border-t border-gray-100">
