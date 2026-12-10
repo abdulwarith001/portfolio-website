@@ -268,7 +268,7 @@ const NylonPaperPage = () => {
             <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-sm text-gray-600">
               <div>
                 <p className="font-bold text-black text-sm">Abdulwahab Abdulwarith</p>
-                <p className="text-xs text-gray-500 font-mono">Enigmare AI Research · hello@enigmare.xyz</p>
+                <p className="text-xs text-gray-500 font-mono">Enigmare AI Research · abdulwarith@enigmare.xyz</p>
               </div>
               <div className="text-left sm:text-right text-xs font-mono text-gray-400">
                 <p>September 2026 · Target: Nylon 1.35B</p>

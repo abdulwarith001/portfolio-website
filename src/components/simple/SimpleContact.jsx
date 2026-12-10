@@ -45,7 +45,7 @@ const SimpleContact = () => {
   const [errors, setErrors] = useState({});
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const CONTACT_EMAIL = "hello@enigmare.xyz";
+  const CONTACT_EMAIL = "abdulwarith@enigmare.xyz";
 
   const handleCopyEmail = async () => {
     try {

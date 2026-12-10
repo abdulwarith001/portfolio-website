@@ -66,7 +66,7 @@ const ResearchIndexPage = () => {
             Enigmare AI Research
           </span>
           <a
-            href="mailto:hello@enigmare.xyz"
+            href="mailto:abdulwarith@enigmare.xyz"
             className="px-3.5 py-1.5 bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-gray-800 transition-all shadow-sm"
           >
             Contact
