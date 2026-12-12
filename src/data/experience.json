@@ -5,9 +5,9 @@
     "role": "CEO & Founder",
     "duration": "Jan 2026 — Oct 2026",
     "achievements": [
-      "Founded and launched an AI-powered educational platform, growing it to over 1,000 active users within 2 months.",
-      "Architected a custom RAG (Retrieval-Augmented Generation) pipeline for document processing.",
-      "Built cross-platform experiences using Next.js and React Native."
+      "Founded and launched an AI study platform generating summaries, quizzes, flashcards, and podcasts, growing to over 1,000 active users within 2 months.",
+      "Built the Express 5/TypeScript/MongoDB/Redis backend with background task workers, DOCX/PDF ingestion, and Paystack + native IAP billing.",
+      "Shipped the React/Vite web app and Expo/React Native mobile app to both the iOS App Store and Google Play Store."
     ]
   },
   {
@@ -16,9 +16,9 @@
     "role": "Fullstack Mobile Engineer",
     "duration": "Dec 2024 — Present",
     "achievements": [
-      "Developed and maintained high-performance fintech mobile applications using React Native.",
-      "Implemented secure payment processing and digital wallet systems for SMEs in Nigeria.",
-      "Optimized app performance and reduced load times by 30%."
+      "Built TypeScript/Node.js/MongoDB/Redis fintech backend services covering e-wallets, bank transfers, double-entry ledgers, idempotency, webhook jobs, and risk events.",
+      "Built the B2B Payroll & PAYE ERP backend handling organizations, employees, statutory Nigerian PAYE tax calculations, virtual accounts, KYC, and audit trails.",
+      "Engineered the Expo/React Native v2 mobile app (Google Play) with biometric authentication, Socket.IO real-time sync, and Paystack/IAP billing."
     ]
   },
   {
@@ -35,12 +35,12 @@
   {
     "id": "luckywho-eng",
     "company": "Luckywho",
-    "role": "Backend Engineer",
+    "role": "Lead Backend & Frontend Engineer",
     "duration": "Dec 2023 — Dec 2024",
     "achievements": [
-      "Developed a transparent digital raffle platform with verifiable randomness.",
-      "Architected a high-velocity ticketing engine supporting thousands of concurrent users.",
-      "Ensured 100% auditability and financial integrity for all transactions."
+      "Architected and built the 3-portal (Consumer, B2B Merchant, Admin) TypeScript/Express 5/MongoDB/Redis backend and led Next.js frontend development.",
+      "Engineered a Kobo integer double-entry ledger, HMAC-SHA512 idempotent Paystack webhooks, atomic 67,600-coordinate O(1) ticket allocation, and algorithmic payout name matching.",
+      "Implemented RS256 dual-token auth, 6 tiered Redis rate limiters, immutable admin payload-diff auditing, 10 async background workers, and 15 Jest/Supertest suites."
     ]
   }
 ]

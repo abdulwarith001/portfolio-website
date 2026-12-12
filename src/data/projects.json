@@ -151,46 +151,47 @@
   {
     "id": "paypaxe",
     "title": "Paypaxe",
-    "category": "Fintech · Backend & Mobile",
-    "shortDescription": "Production fintech platform automating Nigerian SME payroll, statutory PAYE tax calculation, digital wallets, and cooperative savings.",
-    "pipeline": "PAYE tax engine → ledger & savings APIs → React Native client",
+    "category": "Fintech · Core Banking & Payroll ERP",
+    "shortDescription": "Fintech platform and B2B payroll ERP spanning digital wallets, money transfers, double-entry ledgers, budgeting/expense tracking, and automated Nigerian PAYE payroll.",
+    "pipeline": "React Native v2 & ERP clients → Express/TypeScript APIs → double-entry ledger, idempotency & webhook jobs",
     "platforms": ["Web", "Mobile"],
     "images": {
       "web": "/images/paypaxe.png",
       "mobile": "/images/paypaxe-app.png"
     },
     "image": "/images/paypaxe.png",
-    "problemObjective": "Nigerian SMEs and individuals often rely on manual spreadsheets for statutory PAYE payroll compliance and informal rotating group savings (Esusu/Ajo), leading to calculation errors and ledger discrepancies.",
-    "contribution": "Built the statutory PAYE tax calculation engine, integrated it into Node.js/MongoDB backend services, developed the cooperative savings module, and engineered the cross-platform React Native (Expo) mobile client.",
+    "problemObjective": "Individuals and Nigerian SMEs juggle fragmented tools for everyday transfers, expense tracking, virtual accounts, and statutory PAYE payroll compliance—requiring reliable ledger accounting, idempotent payment processing, and real-time balance synchronization.",
+    "contribution": "Engineered core backend services across both the Paypaxe fintech API and the Paypaxe Payroll/PAYE ERP backend (TypeScript, Express, MongoDB, Redis), alongside the cross-platform Expo/React Native v2 mobile app.",
     "architectureDecisions": [
-      "Encapsulated Nigerian statutory PAYE tax rules and compliance deductions into a deterministic backend calculation engine integrated with salary disbursement workflows.",
-      "Built the Esusu/Ajo cooperative savings module with automated ledger reconciliation to keep group contributions and payouts consistent.",
-      "Engineered the React Native mobile client with biometric authentication, synchronized application state, and offline-ready financial views."
+      "Built the core fintech backend (TypeScript, Express, MongoDB, ioredis) with dedicated modules for e-wallets, money transfers, double-entry ledgers, idempotency keys, transfer limits, webhook job processing, risk events, utility payments, budgeting, and expense/income tracking.",
+      "Built the separate B2B Payroll & PAYE ERP backend (Express 5, TypeScript, MongoDB, Zod, Redis, AWS S3) handling organizations, employee directories, automated payroll runs, statutory Nigerian PAYE tax calculations, virtual accounts, KYC, subscriptions, and audit trails.",
+      "Engineered the Expo / React Native v2 mobile client (Expo Router, NativeWind, Redux Toolkit, Socket.IO) featuring FaceID/TouchID biometric authentication, SecureStore token handling, Paystack WebView checkout, Apple IAP receipt verification, and real-time balance updates."
     ],
     "evidenceResults": [
-      "Production web platform live at paypaxe.com and mobile application published on the Google Play Store.",
-      "Optimized mobile app performance and reduced load times by 30%."
+      "Production web platform live at paypaxe.com and cross-platform mobile application published on the Google Play Store.",
+      "Backed by automated Jest/Supertest test suites, Redis rate limiting, Pino structured logging, and PDF/OCR document processing (pdfkit, tesseract.js, OpenAI)."
     ],
     "engineeringHighlights": [
-      "Engineered the statutory PAYE tax calculation engine and cooperative savings ledger reconciliation in Node.js and MongoDB.",
-      "Shipped the React Native mobile client with biometric authentication to Google Play and reduced mobile load times by 30%."
+      "Built core fintech services: e-wallets, double-entry ledgers, idempotency, webhook jobs, risk events, and Socket.IO real-time sync.",
+      "Built the B2B Payroll & PAYE ERP backend (organizations, employees, statutory PAYE, virtual accounts, KYC, audit trails) and the Expo/React Native v2 mobile client."
     ],
     "whatWasDone": [
-      "Architected a unified fintech platform enabling SMEs and individuals to manage payroll, cooperative savings, and digital wallet balances.",
-      "Engineered a statutory payroll processing engine for Nigerian businesses to automate salary disbursement, PAYE tax computation, and compliance deductions.",
-      "Built the cross-platform React Native client (iOS & Android) with biometric authentication and offline-ready financial dashboard.",
-      "Developed the 'Esusu/Ajo' cooperative savings module digitizing rotating group savings with automated ledger reconciliation.",
-      "Released the mobile application to production on the Google Play Store."
+      "Engineered core fintech backend modules for e-wallets, bank transfers, double-entry ledgers, idempotency, transfer limits, webhook job queues, risk events, and personal finance tracking (budgets, expenses, income, goals, tax).",
+      "Built the B2B Payroll & PAYE ERP backend covering organizations, employees, payroll, statutory PAYE computation, virtual accounts, KYC, and audit logging.",
+      "Developed the cross-platform Expo / React Native v2 mobile client with biometric authentication, Socket.IO real-time updates, Paystack integration, and encrypted SecureStore sessions.",
+      "Shipped the mobile application to production on the Google Play Store."
     ],
     "technologies": [
       "TypeScript",
       "Node.js",
+      "Express",
       "React Native",
       "Expo",
-      "React",
       "MongoDB",
-      "Docker",
-      "AWS"
+      "Redis",
+      "Socket.IO",
+      "AWS S3",
+      "Jest"
     ],
     "links": {
       "web": "https://paypaxe.com",
@@ -293,35 +294,34 @@
     "id": "noteiq",
     "title": "NoteIQ",
     "category": "Full-Stack · AI · Mobile",
-    "shortDescription": "AI study platform converting lecture audio, PDFs, and raw notes into structured summaries, quizzes, and spaced-repetition flashcards.",
-    "pipeline": "Audio / PDF ingest → Whisper transcription → RAG & LLM synthesis → study sets",
+    "shortDescription": "AI study platform turning uploaded documents and notes into summaries, quizzes, flashcards, and AI-generated podcasts—grown to 1,000+ active users in 2 months across web, iOS, and Android.",
+    "pipeline": "File / note upload → background task workers → OpenAI synthesis → summaries, quizzes, flashcards & podcasts",
     "platforms": ["Web", "Mobile"],
     "images": {
       "web": "/images/noteiq.png",
       "mobile": "/images/noteiq-app.png"
     },
     "image": "/images/noteiq.png",
-    "problemObjective": "Students spend significant time manually transcribing lectures and turning dense PDFs into active-recall study material across web and mobile devices.",
-    "contribution": "Founded NoteIQ and engineered the document/audio processing RAG pipeline, Node.js backend, credit-based Paystack billing integration, web app, and React Native (Expo) companion mobile app.",
+    "problemObjective": "Students spend hours manually condensing dense PDFs, DOCX lecture slides, and raw notes into active-recall study material across web and mobile devices.",
+    "contribution": "Founded NoteIQ and built the complete multi-app platform end-to-end: the Express 5/TypeScript/MongoDB/Redis backend with background task workers, the React/Vite web frontend and admin dashboard, and the Expo/React Native mobile app shipped to both the iOS App Store and Google Play.",
     "architectureDecisions": [
-      "Combined Whisper AI transcription with a custom document RAG and OpenAI synthesis pipeline to generate summaries, quizzes, and spaced-repetition flashcards.",
-      "Implemented credit-based billing via Paystack to meter compute-heavy audio transcription and document processing workloads.",
-      "Built a React Native & Expo companion mobile app with audio capture and on-device study reminders synced with the web platform."
+      "Offloaded heavy document parsing (PDF, DOCX via mammoth) and OpenAI synthesis of summaries, quizzes, flashcards, and AI podcasts to asynchronous background task workers backed by MongoDB and Redis (ioredis).",
+      "Built the cross-platform Expo / React Native mobile app (Expo Router, NativeWind, Redux Toolkit, Sentry) with OS share-intent ingestion, Expo push notifications, Google Sign-In, Paystack WebView checkout, and native in-app purchases (react-native-iap).",
+      "Structured the backend with modular domains (notes, file, study-material, podcast, payment, transaction, referral, team, audit), Zod validation, Helmet/rate limiting, and Jest + fast-check property-based tests."
     ],
     "evidenceResults": [
       "Grew to over 1,000 active users within 2 months of launch.",
-      "Live web application at noteiq.live and companion mobile app published on both the iOS App Store and Google Play Store."
+      "Live web application at noteiq.enigmare.xyz and companion mobile app published on both the iOS App Store and Google Play Store."
     ],
     "engineeringHighlights": [
-      "Grew to over 1,000 active users within 2 months of launch across web, iOS App Store, and Google Play.",
-      "Architected a custom RAG, Whisper transcription, and LLM synthesis pipeline with Paystack credit-based billing."
+      "Grew to over 1,000 active users within 2 months across web, iOS App Store, and Google Play.",
+      "Built asynchronous background task workers generating summaries, quizzes, flashcards, and AI podcasts alongside Paystack & native IAP billing."
     ],
     "whatWasDone": [
-      "Founded and built an educational platform that converts unstructured notes, PDFs, and audio recordings into clean, active-recall study sets.",
-      "Integrated OpenAI GPT models to automatically extract key concepts, quiz questions, and spaced-repetition flashcards.",
-      "Developed a companion mobile app on React Native and Expo with low-latency audio capture and on-device study reminders.",
-      "Integrated Paystack to support credit-based billing for processing intensive audio and document workloads.",
-      "Shipped the companion application to the Google Play Store."
+      "Founded and built a multi-app AI study platform (backend API + workers, React/Vite web app, admin dashboard, and Expo/React Native mobile app).",
+      "Engineered asynchronous background task workers for DOCX/PDF ingestion and OpenAI generation of summaries, quizzes, flashcards, and audio podcasts.",
+      "Integrated Paystack and native mobile in-app purchases (iOS & Android), Google Sign-In, Expo push notifications, and Sentry monitoring.",
+      "Shipped the mobile app to both the iOS App Store and Google Play Store and grew to 1,000+ active users within 2 months."
     ],
     "technologies": [
       "TypeScript",
@@ -329,12 +329,14 @@
       "React Native",
       "Expo",
       "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
       "OpenAI API",
-      "Whisper AI",
       "Paystack"
     ],
     "links": {
-      "web": "https://noteiq.live",
+      "web": "https://noteiq.enigmare.xyz/",
       "playStore": "https://play.google.com/store/apps/details?id=com.enigmare.noteiq"
     }
   },
@@ -448,6 +450,7 @@
     "shortDescription": "Full-stack digital radio & media broadcasting platform with live HLS streaming, GeoIP listener analytics, Cloudflare R2/S3 media pipelines, and an analytics admin dashboard.",
     "pipeline": "Live HLS broadcast + R2/S3 media → Express/MongoDB/Redis API → GeoIP analytics & Admin dashboard",
     "platforms": ["Web", "Admin", "Backend"],
+    "image": "/images/oyoahead.jpg",
     "problemObjective": "Deliver a reliable, live civic radio and digital media platform capable of streaming broadcasts to local and diaspora audiences while giving operators real-time listener geography, engagement metrics, and content management.",
     "contribution": "Built the complete 3-app platform end-to-end: the public React/TypeScript streaming web app (hls.js), the Node.js/Express 5/TypeScript backend API with MongoDB, Upstash Redis, GeoIP analytics, and S3/R2 media pipelines, and the Redux/Recharts admin dashboard.",
     "architectureDecisions": [
@@ -486,30 +489,45 @@
   {
     "id": "luckywho",
     "title": "Luckywho",
-    "category": "Backend · Multi-Portal · Ledgers",
-    "shortDescription": "Multi-portal digital raffle platform (Consumer, Merchant, SuperAdmin) with high-concurrency wallet ledgers, Redis rate limiting, verifiable draw randomness, and a Next.js v2 frontend.",
-    "pipeline": "Consumer / Merchant / Admin portals → Express 5 + Redis + MongoDB ledger → verifiable draw audit",
-    "image": "/images/luckywho.png",
-    "problemObjective": "Digital raffle platforms face race conditions during traffic spikes and require strict separation across consumer, merchant, and superadmin operations alongside transparent, auditable draw mechanics and financial ledgers.",
-    "contribution": "Architected and built the TypeScript/Express 5/MongoDB backend across all three portals (consumer, merchant, admin), the Redis-backed rate limiting and wallet/ticketing ledger engine, Jest/Supertest integration test suite, and the Next.js/Redux Toolkit v2 web app.",
+    "category": "Backend Architecture · Multi-Portal Fintech & Raffles",
+    "shortDescription": "Multi-portal digital raffle and B2B merchant ticket distribution platform (Consumer, Merchant, Admin) built on an integer-Kobo double-entry ledger, atomic 67,600-coordinate ticket engine, and decoupled background workers.",
+    "pipeline": "Consumer / Merchant B2B / Admin portals → Express 5 + RS256 + Redis limiters → MongoDB replica-set ledger & 10-worker task queue",
+    "image": "/images/luckywho.jpg",
+    "problemObjective": "Running a regulated raffle and B2B merchant ticket distribution platform requires strict financial consistency (zero floating-point drift, zero oversold tickets under concurrent checkout), safe payout verification for walk-in and online winners, and transparent offline draw auditing across three distinct portals.",
+    "contribution": "Architected and built the entire Node.js 20 / TypeScript / Express 5 / MongoDB / Redis backend from scratch, authored the production technical architecture manual, and led frontend development across the Next.js / Redux Toolkit platform.",
     "architectureDecisions": [
-      "Structured the backend into isolated consumer, merchant, and admin portals over shared core modules (wallet, order, ticket, competition, bank, referral, notification, event-tasks) with Zod validation and Pino logging.",
-      "Built the wallet and seeded ticket engine with collision avoidance, O(1) verification, and Redis (ioredis / Upstash) rate limiting to handle concurrent peak draws without database lock contention.",
-      "Covered 15 core domains with automated Jest and Supertest suites, integrated Terraswitch payments and PDF receipt generation (pdfkit), and built the Next.js 16 + Redux Toolkit v2 frontend."
+      "Portal Segmentation Over a Shared Transactional Core: Decoupled routing, sessions, and RBAC across /api (Consumer B2C), /api/merchant (multi-tenant B2B retail POS with pre-funded wallets and 50-ticket/order caps), and /api/admin (granular RBAC + immutable payload-diff audit logs) sharing one domain service layer.",
+      "Integer-Kobo Double-Entry Ledger & Idempotent Paystack IPN: Stored all balances, ticket prices, and jackpots as 64-bit integers in Kobo (min: 0) with mandatory Transaction records for every mutation; verified Paystack IPN webhooks via HMAC-SHA512 signature validation, reference idempotency checks, and atomic wallet credits.",
+      "Concurrency-Safe Ticket Allocation & 67,600 Coordinate Matrix: Used atomic findOneAndUpdate quota reservations inside MongoDB Replica Set transactions to prevent overselling, paired with a bidirectional O(1) coordinate matrix (10×10×26×26 = 67,600 tickets, 0-0-A-A to 9-9-Z-Z) enabling collision-free O(1) random sampling from unsold indices.",
+      "Offline Draw Governance & Algorithmic Payout Name Matching: Modeled regulated offline/televised draw verification (SuperAdmin ticket verification, prize assignment, payout tracking, draw video links) and built isNameRelated—stripping honorifics (MR/DR/ENGR/ALHAJI), matching multi-token permutations, rejecting single-token collisions, and requiring explicit admin override for mismatches.",
+      "Security in Depth & Asynchronous Workers: Implemented RS256 asymmetric dual-token JWTs (15m access + 30d HTTP-only refresh verified in MongoDB), 6 tiered Redis rate limiters with reverse-proxy IP normalization (cf-connecting-ip), async fileLogQueue security flushing, and 10 concurrent background workers handling PDFKit ticket/manifest generation, referral commissions, atomic batch cancellation refunds, and automatic recurring competition rollovers."
     ],
     "evidenceResults": [
-      "Production multi-portal platform at luckywho.ng with complete transactional ledger auditability and 15 tested backend domains."
+      "Live production platform at luckywho.ng spanning Consumer B2C, B2B Merchant POS, and SuperAdmin operations.",
+      "Covered 15 backend domains with automated Jest & Supertest suites and delivered a full 19-page production architecture & API specification manual."
     ],
     "engineeringHighlights": [
-      "Architected a 3-portal (Consumer, Merchant, Admin) TypeScript/Express 5 backend with Redis rate limiting, wallet ledgers, and 15-module Jest/Supertest coverage.",
-      "Implemented seeded O(1) ticket verification and deterministic draw randomness alongside a Next.js + Redux Toolkit v2 frontend."
+      "Built the entire TypeScript/Express 5/MongoDB/Redis backend and led frontend development across Consumer, B2B Merchant, and Admin portals.",
+      "Engineered a Kobo integer double-entry ledger, HMAC-SHA512 idempotent Paystack webhooks, atomic 67,600-coordinate O(1) ticket allocation, algorithmic payout name matching, and a 10-worker async task queue."
     ],
     "whatWasDone": [
-      "Designed and built the multi-portal backend architecture (consumer, merchant, admin) in TypeScript, Express 5, MongoDB, and Redis.",
-      "Built a concurrency-safe wallet and ticketing engine with O(1) verification and complete transactional audit trails.",
-      "Built the Next.js + Redux Toolkit v2 frontend and 15-domain Jest/Supertest test suite."
+      "Architected and built the complete multi-portal backend (Consumer, B2B Merchant, Admin) in Node.js 20, TypeScript, Express 5, MongoDB 7.0 Replica Set, and Redis.",
+      "Designed the Kobo integer double-entry ledger, idempotent Paystack IPN webhook pipeline, atomic 67,600-coordinate O(1) ticket allocator, and offline draw verification workflow.",
+      "Implemented RS256 dual-token auth, 6 tiered Redis rate limiters, immutable admin diff auditing, algorithmic payout name matching (isNameRelated), and 10 concurrent background workers.",
+      "Led frontend development across the Next.js + Redux Toolkit application and wrote 15-domain Jest/Supertest test suites."
     ],
-    "technologies": ["TypeScript", "Next.js", "Node.js", "Express", "MongoDB", "Redis", "Jest", "Docker"],
+    "technologies": [
+      "TypeScript",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Redis",
+      "Next.js",
+      "Redux Toolkit",
+      "Paystack",
+      "PDFKit",
+      "Jest"
+    ],
     "links": {
       "live": "https://luckywho.ng"
     }

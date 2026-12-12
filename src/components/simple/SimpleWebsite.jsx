@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon, Copy, Check, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Sun, Moon, Copy, Check, Loader2, CheckCircle2, AlertCircle, X } from "lucide-react";
 import SEO from "../common/SEO";
 
 const CONTACT_EMAIL = "abdulwarith@enigmare.xyz";
@@ -59,6 +59,20 @@ const SimpleWebsite = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!showHireForm) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setShowHireForm(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showHireForm]);
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -202,12 +216,15 @@ const SimpleWebsite = () => {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-base">
             <button
               type="button"
-              onClick={() => setShowHireForm((prev) => !prev)}
-              aria-expanded={showHireForm}
-              aria-controls="hire-form"
+              onClick={() => {
+                setFormError("");
+                if (formStatus === "error") setFormStatus("idle");
+                setShowHireForm(true);
+              }}
+              aria-haspopup="dialog"
               className="font-medium text-neutral-950 dark:text-white underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-4 hover:decoration-neutral-950 dark:hover:decoration-white transition-colors"
             >
-              {showHireForm ? "Close form" : "Hire me"}
+              Hire me
             </button>
             <InlineLink href="/files/Abdulwahab Abdulwarith.pdf" download="Abdulwarith_CV.pdf">
               Download CV
@@ -215,116 +232,6 @@ const SimpleWebsite = () => {
             <InlineLink href="https://github.com/abdulwarith001">GitHub</InlineLink>
             <InlineLink to="/technical-reports">Technical Reports</InlineLink>
           </div>
-
-          {/* Progressive Disclosure Inline Contact Form */}
-          {showHireForm && (
-            <div
-              id="hire-form"
-              className="mt-4 pt-6 border-t border-neutral-200 dark:border-neutral-800/80 animate-fade-in"
-            >
-              {formStatus === "success" ? (
-                <div className="flex items-start space-x-3 py-2 text-sm text-neutral-800 dark:text-neutral-200">
-                  <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="font-medium text-neutral-950 dark:text-white">Message sent.</p>
-                    <p className="text-neutral-600 dark:text-neutral-400">
-                      Thanks for reaching out—I’ll get back to you shortly.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setFormStatus("idle")}
-                      className="text-xs underline underline-offset-4 text-neutral-700 dark:text-neutral-300 pt-1"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleFormSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="hire-name" className="sr-only">
-                        Name
-                      </label>
-                      <input
-                        id="hire-name"
-                        type="text"
-                        placeholder="Your name"
-                        value={formData.name}
-                        onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-                        disabled={formStatus === "loading"}
-                        className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-white py-2 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="hire-email" className="sr-only">
-                        Email
-                      </label>
-                      <input
-                        id="hire-email"
-                        type="email"
-                        placeholder="Your email"
-                        value={formData.email}
-                        onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-                        disabled={formStatus === "loading"}
-                        className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-white py-2 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label htmlFor="hire-message" className="sr-only">
-                      Message
-                    </label>
-                    <textarea
-                      id="hire-message"
-                      rows="3"
-                      placeholder="Tell me about the role or what you're building..."
-                      value={formData.message}
-                      onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
-                      disabled={formStatus === "loading"}
-                      className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-white py-2 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none resize-none transition-colors"
-                    />
-                  </div>
-
-                  {formStatus === "error" && (
-                    <div
-                      role="alert"
-                      className="flex items-start space-x-2 text-xs text-red-600 dark:text-red-400"
-                    >
-                      <AlertCircle size={14} className="shrink-0 mt-0.5" />
-                      <span>{formError}</span>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between pt-1">
-                    <button
-                      type="submit"
-                      disabled={formStatus === "loading"}
-                      className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-neutral-950 dark:bg-white text-white dark:text-black text-xs font-semibold tracking-wide hover:opacity-85 transition-opacity disabled:opacity-50"
-                    >
-                      {formStatus === "loading" ? (
-                        <>
-                          <Loader2 size={13} className="animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <span>Send message</span>
-                      )}
-                    </button>
-                    <span className="text-xs text-neutral-500">
-                      or email{" "}
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="underline underline-offset-2 text-neutral-700 dark:text-neutral-300"
-                      >
-                        {CONTACT_EMAIL}
-                      </a>
-                    </span>
-                  </div>
-                </form>
-              )}
-            </div>
-          )}
         </section>
 
         {/* RIGHT NOW (NYLON) */}
@@ -407,61 +314,66 @@ const SimpleWebsite = () => {
             <article className="space-y-2">
               <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
                 Backend &amp; Mobile Systems Engineer at{" "}
-                <InlineLink href="https://paypaxe.com">Paypaxe</InlineLink>
+                <InlineLink to="/projects/paypaxe">Paypaxe</InlineLink>
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
                 Dec 2024 – Present · Nigeria ·{" "}
+                <InlineLink href="https://paypaxe.com">Web</InlineLink> ·{" "}
                 <InlineLink href="https://play.google.com/store/apps/details?id=com.paypaxe.paypaxe">
                   Google Play
                 </InlineLink>{" "}
                 · <InlineLink to="/projects/paypaxe">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Engineered core fintech backend services for automated cooperative savings (Esusu/Ajo), double-entry
-                wallet ledgers, and statutory Nigerian PAYE payroll tax calculations. Integrated banking APIs, automated
-                webhook reconciliation, and Remita payment pipelines, and shipped the cross-platform React Native mobile
-                app with biometric authentication, real-time balance updates, and offline-first sync (cutting mobile
-                load times by 30%).
+                Built core TypeScript/Node.js/MongoDB/Redis backend services across both the Paypaxe fintech platform
+                (e-wallets, bank transfers, double-entry ledgers, idempotency, transfer limits, webhook job queues,
+                risk events, budgeting/expense tracking, and OCR/AI receipt parsing) and the B2B Payroll &amp; PAYE ERP
+                (organizations, employee management, automated payroll, statutory Nigerian PAYE computation, virtual
+                accounts, KYC, and audit trails). Also built the Expo/React Native v2 mobile app with biometric
+                authentication, Socket.IO real-time updates, Paystack checkout, and Apple IAP receipt verification.
               </p>
             </article>
 
             <article className="space-y-2">
               <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
-                Lead Full-Stack Engineer at <InlineLink href="https://noteiq.live">NoteIQ</InlineLink>
+                Lead Full-Stack Engineer at <InlineLink to="/projects/noteiq">NoteIQ</InlineLink>
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
-                Jan 2026 – Oct 2026 · iOS App Store &amp;{" "}
+                Jan 2026 – Oct 2026 ·{" "}
+                <InlineLink href="https://noteiq.enigmare.xyz/">Web</InlineLink> · iOS App Store &amp;{" "}
                 <InlineLink href="https://play.google.com/store/apps/details?id=com.enigmare.noteiq">
                   Google Play
                 </InlineLink>{" "}
                 · <InlineLink to="/projects/noteiq">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Founded and built an AI study platform turning lecture audio, PDFs, and raw notes into structured
-                summaries, quizzes, and spaced-repetition flashcards using Whisper, vector retrieval, and LLMs—growing
-                it to{" "}
+                Founded and built an AI study platform turning uploaded PDFs, DOCX files, and notes into structured
+                summaries, quizzes, flashcards, and AI-generated podcasts—growing it to{" "}
                 <span className="font-medium text-neutral-950 dark:text-white">
                   over 1,000 active users within two months
                 </span>
-                . Shipped the web app alongside React Native mobile apps on both the iOS App Store and Google Play
-                Store, with WebSocket real-time sync, Paystack credit billing, sandboxed document parsing, and
-                role-based workspace isolation.
+                . Engineered the Express 5/TypeScript/MongoDB/Redis backend with asynchronous task workers, the
+                React/Vite web app and admin dashboard, and the Expo/React Native mobile app shipped to both the iOS
+                App Store and Google Play with Paystack, native in-app purchases, push notifications, and Sentry.
               </p>
             </article>
 
             <article className="space-y-2">
               <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
-                Backend &amp; Full-Stack Engineer at <InlineLink href="https://luckywho.ng">Luckywho</InlineLink>
+                Lead Backend &amp; Frontend Engineer at <InlineLink to="/projects/luckywho">Luckywho</InlineLink>
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
-                Dec 2023 – Dec 2024 · Nigeria · <InlineLink to="/projects/luckywho">Case study</InlineLink>
+                Dec 2023 – Dec 2024 · Nigeria · <InlineLink href="https://luckywho.ng">Web</InlineLink> ·{" "}
+                <InlineLink to="/projects/luckywho">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Architected a multi-portal digital raffle platform (Consumer, Merchant, and SuperAdmin) in TypeScript,
-                Express 5, MongoDB, and Redis, paired with a Next.js and Redux Toolkit v2 frontend. Built a seeded
-                ticket generation and wallet ledger engine with collision avoidance, O(1) verification, and Redis rate
-                limiting that eliminated database lock contention during peak draws, backed by a 15-module
-                Jest/Supertest suite, Terraswitch payments, and Dockerized AWS EC2 deployments.
+                Built the entire multi-portal backend (Consumer B2C, B2B Merchant POS, and SuperAdmin) in TypeScript,
+                Express 5, MongoDB Replica Set, and Redis, and led frontend development across the Next.js and Redux
+                Toolkit platform. Engineered an integer-Kobo double-entry wallet ledger, HMAC-SHA512 idempotent
+                Paystack IPN webhooks, atomic 67,600-coordinate O(1) ticket allocation preventing overselling under
+                concurrency, algorithmic payout bank-name matching, RS256 dual-token auth with 6 tiered Redis rate
+                limiters, immutable admin diff auditing, and 10 concurrent background workers—backed by 15 Jest/Supertest
+                suites.
               </p>
             </article>
 
@@ -487,61 +399,61 @@ const SimpleWebsite = () => {
 
           <div className="space-y-5 text-base md:text-[17px] leading-relaxed">
             <p>
-              <span className="font-medium text-neutral-950 dark:text-white">Oyo Ahead Radio</span> — A 3-app live
-              digital radio and media broadcasting platform built with React, TypeScript, HLS.js streaming, Express 5,
-              MongoDB, Upstash Redis, and Cloudflare R2/S3 media pipelines—complete with GeoIP listener analytics and a
-              Redux/Recharts admin dashboard (<InlineLink href="https://oyoaheadradio.live">live</InlineLink> ·{" "}
+              <InlineLink to="/projects/oyo-ahead">Oyo Ahead Radio</InlineLink> — A 3-app live digital radio and media
+              broadcasting platform built with React, TypeScript, HLS.js streaming, Express 5, MongoDB, Upstash Redis,
+              and Cloudflare R2/S3 media pipelines—complete with GeoIP listener analytics and a Redux/Recharts admin
+              dashboard (<InlineLink href="https://oyoaheadradio.live">live</InlineLink> ·{" "}
               <InlineLink to="/projects/oyo-ahead">case study</InlineLink>).
             </p>
 
             <p>
-              <span className="font-medium text-neutral-950 dark:text-white">Shindara</span>{" "}
+              <InlineLink to="/projects/shindara">Shindara</InlineLink>{" "}
               <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(private · pre-deployment)</span> — A
               20-year digital childhood archive built with Expo/React Native and Node.js/TypeScript/MongoDB so a
               daughter can explore connected moments, voice recordings, verbatim quotes, and letters decades from now.
               Engineered with a Dual-Truth storage layer—pairing a MongoDB{" "}
               <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">$graphLookup</code> memory
               graph with human-readable Markdown/YAML sidecars next to bit-for-bit original media on private presigned
-              S3/R2 storage so the archive outlives the software (<InlineLink to="/projects/shindara">case study</InlineLink>
-              ).
+              S3/R2 storage so the archive outlives the software (
+              <InlineLink to="/projects/shindara">case study</InlineLink>).
             </p>
 
             <p>
-              <span className="font-medium text-neutral-950 dark:text-white">Nova Agent</span> — An open-source Node.js
-              autonomous agent runtime published on{" "}
-              <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink> with a continuous OODA
-              self-correction loop for recovering from tool failures, parallel worker threads via Piscina, a WebSocket
-              server, and Markdown-first persistent memory (
+              <InlineLink to="/projects/nova">Nova Agent</InlineLink> — An open-source Node.js autonomous agent runtime
+              published on <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink> with a
+              continuous OODA self-correction loop for recovering from tool failures, parallel worker threads via
+              Piscina, a WebSocket server, and Markdown-first persistent memory (
               <InlineLink href="https://github.com/abdulwarith001/nova">GitHub</InlineLink> ·{" "}
               <InlineLink to="/projects/nova">case study</InlineLink>).
             </p>
 
             <p>
-              <span className="font-medium text-neutral-950 dark:text-white">OpenLaw</span> — A citation-grounded legal
-              AI assistant built in Next.js and TypeScript that indexes 320+ sections of the Nigerian Constitution in
-              Pinecone for verifiable section citations, paired with localized Nigerian voice playback via YarnGPT (
+              <InlineLink to="/projects/openlaw">OpenLaw</InlineLink> — A citation-grounded legal AI assistant built in
+              Next.js and TypeScript that indexes 320+ sections of the Nigerian Constitution in Pinecone for verifiable
+              section citations, paired with localized Nigerian voice playback via YarnGPT (
               <InlineLink href="https://openlaw.live">live</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/openlaw">GitHub</InlineLink> ·{" "}
               <InlineLink to="/projects/openlaw">case study</InlineLink>).
             </p>
 
             <p>
-              <span className="font-medium text-neutral-950 dark:text-white">MoneyWrapped</span> — A 100% on-device
-              financial year-in-review app in TypeScript and Vite. Drop a PDF, CSV, or Excel bank statement (calibrated
-              for OPay, Kuda, and UBA—including in-browser unlocking for password-protected PDFs) and get an animated
-              10-slide story and shareable PNG poster without your statement ever touching a server (
+              <InlineLink to="/projects/money-wrapped">MoneyWrapped</InlineLink> — A 100% on-device financial
+              year-in-review app in TypeScript and Vite. Drop a PDF, CSV, or Excel bank statement (calibrated for OPay,
+              Kuda, and UBA—including in-browser unlocking for password-protected PDFs) and get an animated 10-slide
+              story and shareable PNG poster without your statement ever touching a server (
               <InlineLink href="https://money-wrapped.enigmare.xyz/">live</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/money-wrapped">GitHub</InlineLink> ·{" "}
               <InlineLink to="/projects/money-wrapped">case study</InlineLink>).
             </p>
 
             <p>
-              I also built{" "}
-              <InlineLink href="https://movieverse.pxxl.click">MovieVerse</InlineLink> (semantic movie discovery using
-              Groq and Llama 3.3 · <InlineLink to="/projects/movieverse">case study</InlineLink>) and{" "}
-              <InlineLink href="https://github.com/abdulwarith001/always-secure">Always Secure</InlineLink> (a
-              zero-knowledge secret-sharing tool with client-side Web Crypto AES-256 encryption and burn-on-read
-              Upstash Redis storage · <InlineLink to="/projects/always-secure">case study</InlineLink>).
+              I also built <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (semantic movie discovery
+              using Groq and Llama 3.3 · <InlineLink href="https://movieverse.pxxl.click">live</InlineLink> ·{" "}
+              <InlineLink to="/projects/movieverse">case study</InlineLink>) and{" "}
+              <InlineLink to="/projects/always-secure">Always Secure</InlineLink> (a zero-knowledge secret-sharing tool
+              with client-side Web Crypto AES-256 encryption and burn-on-read Upstash Redis storage ·{" "}
+              <InlineLink href="https://github.com/abdulwarith001/always-secure">GitHub</InlineLink> ·{" "}
+              <InlineLink to="/projects/always-secure">case study</InlineLink>).
             </p>
           </div>
         </section>
@@ -618,6 +530,160 @@ const SimpleWebsite = () => {
           </a>
         </div>
       </footer>
+
+      {/* Clean Hire Me Modal */}
+      {showHireForm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hire-modal-title"
+          onClick={() => setShowHireForm(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/75 backdrop-blur-sm animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0d0d0d] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 md:p-7 space-y-5"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <h2
+                  id="hire-modal-title"
+                  className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]"
+                >
+                  Work together
+                </h2>
+                <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
+                  Send a quick note about the role or project.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowHireForm(false)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {formStatus === "success" ? (
+              <div className="py-6 text-center space-y-3">
+                <CheckCircle2 size={32} className="text-emerald-500 mx-auto" />
+                <div className="space-y-1">
+                  <p className="text-base font-semibold text-neutral-950 dark:text-white">Message sent</p>
+                  <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
+                    Thanks for reaching out—I’ll get back to you shortly.
+                  </p>
+                </div>
+                <div className="pt-2 flex items-center justify-center space-x-4 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setFormStatus("idle")}
+                    className="underline underline-offset-4 text-neutral-700 dark:text-neutral-300"
+                  >
+                    Send another
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowHireForm(false);
+                      setFormStatus("idle");
+                    }}
+                    className="px-4 py-2 rounded-lg bg-neutral-950 dark:bg-white text-white dark:text-black font-semibold"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="hire-name" className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                    Name
+                  </label>
+                  <input
+                    id="hire-name"
+                    type="text"
+                    autoFocus
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+                    disabled={formStatus === "loading"}
+                    className="w-full rounded-xl bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-neutral-500 px-3.5 py-2.5 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="hire-email" className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                    Email
+                  </label>
+                  <input
+                    id="hire-email"
+                    type="email"
+                    placeholder="you@company.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+                    disabled={formStatus === "loading"}
+                    className="w-full rounded-xl bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-neutral-500 px-3.5 py-2.5 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="hire-message" className="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                    Message
+                  </label>
+                  <textarea
+                    id="hire-message"
+                    rows="4"
+                    placeholder="Tell me about the role or what you're building..."
+                    value={formData.message}
+                    onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
+                    disabled={formStatus === "loading"}
+                    className="w-full rounded-xl bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 focus:border-neutral-950 dark:focus:border-neutral-500 px-3.5 py-2.5 text-sm text-neutral-950 dark:text-white placeholder:text-neutral-400 dark:placeholder:text-neutral-600 outline-none resize-none transition-colors"
+                  />
+                </div>
+
+                {formStatus === "error" && (
+                  <div
+                    role="alert"
+                    className="flex items-start space-x-2 text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-xl p-3"
+                  >
+                    <AlertCircle size={14} className="shrink-0 mt-0.5" />
+                    <span>{formError}</span>
+                  </div>
+                )}
+
+                <div className="pt-1 flex items-center justify-between gap-3">
+                  <span className="text-xs text-neutral-500 dark:text-[#8a8a8a] truncate">
+                    or{" "}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="underline underline-offset-2 text-neutral-700 dark:text-neutral-300"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </span>
+
+                  <button
+                    type="submit"
+                    disabled={formStatus === "loading"}
+                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-neutral-950 dark:bg-white text-white dark:text-black text-xs font-semibold tracking-wide hover:opacity-85 transition-opacity disabled:opacity-50 shrink-0"
+                  >
+                    {formStatus === "loading" ? (
+                      <>
+                        <Loader2 size={13} className="animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <span>Send message</span>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
