@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Check, Loader2, CheckCircle2, AlertCircle, X } from "lucide-react";
-import SEO from "../common/SEO";
-import ThemeToggle from "../common/ThemeToggle";
+import SEO from "../components/SEO";
+import ThemeToggle from "../components/ThemeToggle";
 
 const CONTACT_EMAIL = "abdulwarith@enigmare.xyz";
 const OLLAMA_CMD = "ollama run hf.co/enigmare/nylon-v1";
@@ -414,8 +414,9 @@ const SimpleWebsite = () => {
             </p>
 
             <p>
-              I also built <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (semantic movie discovery
-              using Groq and Llama 3.3 · <InlineLink href="https://movieverse.pxxl.click">live</InlineLink> ·{" "}
+              I also built <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (a 4-stage AI movie &amp; TV
+              discovery engine—Groq Llama 3.3 70B prompt expansion, parallel hybrid TMDB fetching, LLM re-ranking, and
+              match reasoning · <InlineLink href="https://movieverse.enigmare.xyz/">live</InlineLink> ·{" "}
               <InlineLink to="/projects/movieverse">case study</InlineLink>) and{" "}
               <InlineLink to="/projects/always-secure">Always Secure</InlineLink> (a zero-knowledge secret-sharing tool
               with client-side Web Crypto AES-256 encryption and burn-on-read Upstash Redis storage ·{" "}

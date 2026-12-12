@@ -416,30 +416,32 @@
     "id": "movieverse",
     "title": "MovieVerse",
     "category": "Full-Stack · AI Discovery",
-    "shortDescription": "Thematic movie discovery engine using Groq and Llama 3.3 for natural-language semantic search and hybrid TMDB re-ranking.",
-    "pipeline": "Natural-language query → Groq Llama 3.3 → hybrid TMDB re-ranking",
+    "shortDescription": "AI movie & TV discovery engine using a 4-stage pipeline—Groq Llama 3.3 70B query expansion, parallel hybrid TMDB fetching, LLM re-ranking, and personalized match reasoning.",
+    "pipeline": "Prompt expansion (Llama 3.3 70B) → parallel TMDB title/keyword/category fetch → LLM re-ranking → match reasoning",
     "image": "/images/movieverse.png",
-    "problemObjective": "Traditional keyword search struggles when users want films by mood, emotional tone, or complex narrative themes rather than exact titles.",
-    "contribution": "Built the Next.js full-stack app, Groq Llama 3.3 query interpretation pipeline, and hybrid re-ranking logic combining semantic relevance with TMDB rating metadata.",
+    "problemObjective": "Traditional keyword and genre filters fail when viewers search by mood, narrative theme, or specific vibe (e.g., \"movies that teach me how to market a startup\") across both films and TV shows.",
+    "contribution": "Built the Next.js 16 App Router application, server-action AI discovery pipeline with Groq (Llama 3.3 70B) and TMDB, Clerk authentication, Vibe-O-Meter scoring, YouTube trailer playback, and responsive Tailwind CSS / Framer Motion UI.",
     "architectureDecisions": [
-      "Used Groq LPU inference with Llama 3.3 to keep natural-language query parsing responsive.",
-      "Designed a hybrid re-ranking step combining semantic thematic match with TMDB film ratings and metadata."
+      "Engineered a 4-stage discovery pipeline in Next.js Server Actions: (1) LLM query expansion into representative titles and thematic keywords, (2) parallel hybrid TMDB fetching across Title Search, Keyword Search, and Category Discovery for movies and TV shows simultaneously, (3) Groq Llama 3.3 70B candidate re-ranking for prompt adherence, and (4) personalized match reasoning with Vibe-O-Meter scores.",
+      "Used Groq LPU inference with Llama 3.3 70B to keep multi-step expansion and re-ranking fast enough for interactive discovery.",
+      "Paired Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion, Swiper, Clerk auth, and embedded YouTube trailer previews."
     ],
     "evidenceResults": [
-      "Deployed live at movieverse.pxxl.click with source code available on GitHub."
+      "Deployed live at movieverse.enigmare.xyz with full open-source codebase on GitHub.",
+      "Simultaneously searches Movies and TV shows via parallel Title-First, Keyword, and Category retrieval with real-time thematic re-ranking."
     ],
     "engineeringHighlights": [
-      "Replaced keyword matching with semantic thematic search powered by Llama 3.3 on Groq.",
-      "Built real-time re-ranking combining TMDB metadata with query interpretation."
+      "Built a 4-stage AI discovery pipeline: Llama 3.3 70B prompt expansion, parallel hybrid TMDB fetching, LLM re-ranking, and personalized match reasoning.",
+      "Shipped on Next.js 16 Server Actions with Clerk auth, Vibe-O-Meter match scoring, and YouTube trailer integration."
     ],
     "whatWasDone": [
-      "Engineered a semantic movie discovery platform allowing users to search by emotional tone, complex themes, and descriptive narrative.",
-      "Leveraged Groq LPU inference with Llama 3.3 for fast query interpretation.",
-      "Designed a hybrid re-ranking algorithm combining vector relevance with film rating scores."
+      "Built the 4-stage AI discovery engine (expansion, parallel hybrid TMDB fetch, Groq Llama 3.3 70B re-ranking, and match reasoning) using Next.js 16 Server Actions.",
+      "Implemented simultaneous Movie and TV show discovery with Vibe-O-Meter scoring and YouTube trailer playback.",
+      "Built the frontend with React 19, TypeScript, Tailwind CSS v4, Framer Motion, Swiper, and Clerk authentication."
     ],
-    "technologies": ["Next.js", "Groq SDK", "Llama 3.3", "TMDB API", "TypeScript"],
+    "technologies": ["Next.js", "TypeScript", "Groq SDK", "Llama 3.3 70B", "TMDB API", "Clerk", "Tailwind CSS"],
     "links": {
-      "live": "https://movieverse.pxxl.click",
+      "live": "https://movieverse.enigmare.xyz/",
       "github": "https://github.com/abdulwarith001/movieverse"
     }
   },
@@ -538,7 +540,6 @@
     "category": "Security · Cryptography",
     "shortDescription": "Zero-knowledge secret sharing tool with client-side AES-256 encryption via Web Crypto API and burn-on-read Redis storage.",
     "pipeline": "Client AES-256 encrypt → ephemeral Upstash Redis → burn-on-read",
-    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
     "problemObjective": "Sharing passwords or credentials over chat or email leaves plaintext secrets persisted on third-party servers indefinitely.",
     "contribution": "Built the Next.js application, browser-side AES-256 key generation and encryption workflow using Web Crypto API, and ephemeral Upstash Redis burn-on-read backend.",
     "architectureDecisions": [

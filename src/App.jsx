@@ -1,11 +1,11 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import SimpleWebsite from "./components/simple/SimpleWebsite";
-import ProjectDetailPage from "./components/simple/ProjectDetailPage";
-import ResearchIndexPage from "./components/research/ResearchIndexPage";
-import NylonPaperPage from "./components/research/NylonPaperPage";
-import DataCurationPaperPage from "./components/research/DataCurationPaperPage";
-import SEO from "./components/common/SEO";
+import HomePage from "./pages/HomePage";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
+import ResearchIndexPage from "./pages/ResearchIndexPage";
+import NylonPaperPage from "./pages/NylonPaperPage";
+import DataCurationPaperPage from "./pages/DataCurationPaperPage";
+import SEO from "./components/SEO";
 
 const NotFoundPage = () => (
   <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#050505] dark:text-[#e8e8e8] flex flex-col items-center justify-center px-6 text-center space-y-5">
@@ -28,7 +28,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<SimpleWebsite />} />
+        <Route path="/" element={<HomePage />} />
         {/* Technical Reports */}
         <Route path="/technical-reports" element={<ResearchIndexPage />} />
         <Route path="/technical-reports/nylon-tokenizer" element={<NylonPaperPage />} />

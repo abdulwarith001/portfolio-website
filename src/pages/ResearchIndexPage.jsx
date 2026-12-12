@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Check } from "lucide-react";
-import SEO from "../common/SEO";
-import ThemeToggle from "../common/ThemeToggle";
+import SEO from "../components/SEO";
+import ThemeToggle from "../components/ThemeToggle";
 
 const OLLAMA_CMD = "ollama run hf.co/enigmare/nylon-v1";
 

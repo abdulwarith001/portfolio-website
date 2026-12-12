@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Check } from "lucide-react";
-import ThemeToggle from "../common/ThemeToggle";
+import ThemeToggle from "../components/ThemeToggle";
 
 const InlineLink = ({ href, to, children }) => {
   const classes =

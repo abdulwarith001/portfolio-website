@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import projectsData from "../../data/projects.json";
+import projectsData from "../data/projects.json";
 import ProjectDetail from "./ProjectDetail";
-import SEO from "../common/SEO";
+import SEO from "../components/SEO";
 
 const ProjectDetailPage = () => {
   const { id } = useParams();

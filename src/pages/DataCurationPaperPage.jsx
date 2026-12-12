@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Download, FileDown, Copy, Check, ShieldCheck, Flame, Cpu, BookOpen, Layers } from "lucide-react";
-import SEO from "../common/SEO";
+import SEO from "../components/SEO";
 
 const SECTIONS = [
   { id: "abstract", label: "Abstract" },

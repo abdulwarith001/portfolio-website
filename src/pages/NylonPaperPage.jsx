@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Lightbulb, Download, FileDown, Copy, Check } from "lucide-react";
-import SEO from "../common/SEO";
+import SEO from "../components/SEO";
 
 const SECTIONS = [
   { id: "abstract", label: "Abstract" },
