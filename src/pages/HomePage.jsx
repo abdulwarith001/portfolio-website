@@ -165,17 +165,15 @@ const SimpleWebsite = () => {
 
           <div className="space-y-4 text-lg md:text-[19px] leading-relaxed">
             <p>
-              I’m a <span className="font-medium text-neutral-950 dark:text-white">Software Engineer</span> building
-              backend systems, AI infrastructure, and production web and mobile applications. Right now, I work on
-              financial infrastructure at{" "}
-              <InlineLink href="https://paypaxe.com">Paypaxe</InlineLink> and independently build{" "}
-              <InlineLink to="/projects/nylon-v1">Nylon</InlineLink>—a compact language model training stack engineered
-              from first principles.
+              I’m a <span className="font-medium text-neutral-950 dark:text-white">Software Engineer</span> who builds
+              backend systems, AI products, and web and mobile apps. Right now, I’m building financial and payroll
+              software at <InlineLink to="/projects/paypaxe">Paypaxe</InlineLink> and independently working on{" "}
+              <InlineLink to="/projects/nylon-v1">Nylon</InlineLink>—a small language model I trained from scratch.
             </p>
             <p>
-              Over the past few years, I’ve shipped double-entry payment ledgers, statutory payroll engines, React Native
-              apps on Google Play, citation-grounded legal AI tools, and an open-weights 338M language model. I enjoy
-              owning hard problems end-to-end and turning constraints into reliable software that ships.
+              Over the past few years, I’ve built money-moving backends, launched mobile apps to the App Store and
+              Google Play, grown an AI study app past 1,000 active users in two months, and shipped open-source tools. I
+              enjoy taking messy ideas all the way to real software people use every day.
             </p>
           </div>
 
@@ -209,19 +207,16 @@ const SimpleWebsite = () => {
 
           <div className="space-y-4 text-base md:text-[17.5px] leading-relaxed">
             <p>
-              Alongside my day-to-day backend and mobile work, I’ve been building{" "}
-              <InlineLink to="/projects/nylon-v1">Nylon</InlineLink> to understand every layer of a language model
-              training stack from first principles—tokenization, data pipelines, multi-GPU pretraining, alignment, and
-              local deployment.
+              After building several AI products on top of hosted APIs, I wanted to understand what actually happens
+              under the hood—so I started <InlineLink to="/projects/nylon-v1">Nylon</InlineLink>.
             </p>
             <p>
               I trained{" "}
               <span className="font-medium text-neutral-950 dark:text-white">Nylon V1 (338M parameters)</span> from
-              scratch on 5.36B tokens across 2× RTX 5090 GPUs in 34 hours for under $100 (41.1k tokens/sec, validation
-              perplexity 8.85), aligned it with SFT (val PPL 3.00) and DPO (64.0% eval accuracy, 1.1143 reward margin),
-              and published quantized GGUF weights on{" "}
-              <InlineLink href="https://huggingface.co/enigmare/nylon-v1">Hugging Face</InlineLink>. You can run it
-              locally right now:
+              scratch on 5.36 billion tokens using two RTX 5090 GPUs for under $100, fine-tuned it to follow
+              instructions cleanly, and published the open weights on{" "}
+              <InlineLink href="https://huggingface.co/enigmare/nylon-v1">Hugging Face</InlineLink> (
+              <InlineLink to="/projects/nylon-v1">case study</InlineLink>). You can run it right on your own machine:
             </p>
 
             {/* Sleek Inline Copyable Ollama Strip */}
@@ -251,21 +246,13 @@ const SimpleWebsite = () => {
             </div>
 
             <p>
-              To prepare for my next{" "}
-              <span className="font-medium text-neutral-950 dark:text-white">
-                planned 1.3B-parameter experiment
-              </span>{" "}
-              (not yet trained), I built{" "}
-              <InlineLink to="/technical-reports/nylon-tokenizer">Nylon-Tokenizer</InlineLink> strictly at{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">V = 65,536</code> so token
-              shards serialize as native{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">uint16</code> (halving storage
-              footprint, completing 65,266 merges across 501.2 MB in 52.79s), and wrote the{" "}
-              <InlineLink to="/technical-reports/nylon-data-curation">
-                Two-Stage Pretraining Data Curation
-              </InlineLink>{" "}
-              specification (a planned 120B foundation + 30B annealing protocol with 15% replay anchors). Both reports
-              and downloadable PDFs live on{" "}
+              Training V1 showed me where small models hit storage and data walls. So before attempting my next{" "}
+              <span className="font-medium text-neutral-950 dark:text-white">planned 1.3B-parameter model</span> (not
+              yet trained), I built a custom tokenizer (
+              <InlineLink to="/technical-reports/nylon-tokenizer">Nylon-Tokenizer</InlineLink>) that cuts training
+              storage in half and wrote out a two-stage data plan (
+              <InlineLink to="/technical-reports/nylon-data-curation">Data Curation Report</InlineLink>). You can read
+              the whole journey and download both PDFs on{" "}
               <InlineLink to="/technical-reports">Technical Reports</InlineLink>.
             </p>
           </div>
@@ -274,7 +261,7 @@ const SimpleWebsite = () => {
         {/* BEFORE THAT (WORK EXPERIENCE) */}
         <section id="experience" className="mt-16 md:mt-20 space-y-8 scroll-mt-12">
           <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
-            Before that
+            How I got here
           </h2>
 
           <div className="space-y-9">
@@ -292,12 +279,13 @@ const SimpleWebsite = () => {
                 · <InlineLink to="/projects/paypaxe">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Built core TypeScript/Node.js/MongoDB/Redis backend services across both the Paypaxe fintech platform
-                (e-wallets, bank transfers, double-entry ledgers, idempotency, transfer limits, webhook job queues,
-                risk events, budgeting/expense tracking, and OCR/AI receipt parsing) and the B2B Payroll &amp; PAYE ERP
-                (organizations, employee management, automated payroll, statutory Nigerian PAYE computation, virtual
-                accounts, KYC, and audit trails). Also built the Expo/React Native v2 mobile app with biometric
-                authentication, Socket.IO real-time updates, Paystack checkout, and Apple IAP receipt verification.
+                At Paypaxe, I built the financial core behind both the consumer app and a separate B2B Payroll &amp;
+                PAYE platform for Nigerian businesses—handling{" "}
+                <span className="font-medium text-neutral-950 dark:text-white">
+                  double-entry wallet accounting, duplicate-charge protection, automated statutory tax calculations,
+                  and virtual accounts
+                </span>
+                —and shipped the companion mobile app to Google Play.
               </p>
             </article>
 
@@ -314,14 +302,13 @@ const SimpleWebsite = () => {
                 · <InlineLink to="/projects/noteiq">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Founded and built an AI study platform turning uploaded PDFs, DOCX files, and notes into structured
-                summaries, quizzes, flashcards, and AI-generated podcasts—growing it to{" "}
+                In parallel, I founded and built NoteIQ from scratch—using background AI workers to turn uploaded
+                PDFs, slides, and notes into summaries, quizzes, flashcards, and audio podcasts. I shipped the entire
+                stack across web, iOS, and Android with built-in billing, growing it to{" "}
                 <span className="font-medium text-neutral-950 dark:text-white">
                   over 1,000 active users within two months
                 </span>
-                . Engineered the Express 5/TypeScript/MongoDB/Redis backend with asynchronous task workers, the
-                React/Vite web app and admin dashboard, and the Expo/React Native mobile app shipped to both the iOS
-                App Store and Google Play with Paystack, native in-app purchases, push notifications, and Sentry.
+                .
               </p>
             </article>
 
@@ -334,13 +321,13 @@ const SimpleWebsite = () => {
                 <InlineLink to="/projects/luckywho">Case study</InlineLink>
               </p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Built the entire multi-portal backend (Consumer B2C, B2B Merchant POS, and SuperAdmin) in TypeScript,
-                Express 5, MongoDB Replica Set, and Redis, and led frontend development across the Next.js and Redux
-                Toolkit platform. Engineered an integer-Kobo double-entry wallet ledger, HMAC-SHA512 idempotent
-                Paystack IPN webhooks, atomic 67,600-coordinate O(1) ticket allocation preventing overselling under
-                concurrency, algorithmic payout bank-name matching, RS256 dual-token auth with 6 tiered Redis rate
-                limiters, immutable admin diff auditing, and 10 concurrent background workers—backed by 15 Jest/Supertest
-                suites.
+                Before Paypaxe, I{" "}
+                <span className="font-medium text-neutral-950 dark:text-white">
+                  built the entire 3-portal backend and led frontend development
+                </span>{" "}
+                for Luckywho, serving players, retail merchants, and internal admins. I engineered it so money never
+                suffers rounding drift, tickets can’t oversell during peak traffic, payout bank names are verified
+                automatically, and receipts, refunds, and recurring draws run without manual intervention.
               </p>
             </article>
 
@@ -350,83 +337,63 @@ const SimpleWebsite = () => {
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">Feb 2024 – Dec 2024</p>
               <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Built a multi-role e-learning platform with role-based access control (RBAC) across students,
-                instructors, and parents, pairing Node.js and MongoDB APIs with Redux Toolkit for real-time state
-                synchronization.
+                Around the same time, I worked on an e-learning platform with separate workspaces and permissions for
+                students, instructors, and parents, keeping course progress synced cleanly across the app.
               </p>
             </article>
           </div>
         </section>
 
-        {/* THINGS I'VE SHIPPED (INDEPENDENT & OPEN-SOURCE PROJECTS) */}
-        <section className="mt-16 md:mt-20 space-y-6">
+        {/* OTHER THINGS I HAVE SHIPPED */}
+        <section className="mt-16 md:mt-20 space-y-5">
           <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
             Other things I have shipped
           </h2>
 
-          <div className="space-y-5 text-base md:text-[17px] leading-relaxed">
+          <div className="space-y-5 text-base md:text-[17.5px] leading-relaxed">
             <p>
-              <InlineLink to="/projects/oyo-ahead">Oyo Ahead Radio</InlineLink> — A 3-app live digital radio and media
-              broadcasting platform built with React, TypeScript, HLS.js streaming, Express 5, MongoDB, Upstash Redis,
-              and Cloudflare R2/S3 media pipelines—complete with GeoIP listener analytics and a Redux/Recharts admin
-              dashboard (<InlineLink href="https://oyoaheadradio.live">live</InlineLink> ·{" "}
-              <InlineLink to="/projects/oyo-ahead">case study</InlineLink>).
+              Outside of company work, I love building tools for real people and problems I care about. I built{" "}
+              <InlineLink to="/projects/oyo-ahead">Oyo Ahead Radio</InlineLink> (
+              <InlineLink href="https://oyoaheadradio.live">live</InlineLink> ·{" "}
+              <InlineLink to="/projects/oyo-ahead">case study</InlineLink>), a live digital radio and video
+              broadcasting platform for local and diaspora listeners with a real-time audience dashboard. On a much
+              more personal note, I’m also building <InlineLink to="/projects/shindara">Shindara</InlineLink>{" "}
+              <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(private · pre-deployment)</span> (
+              <InlineLink to="/projects/shindara">case study</InlineLink>)—a 20-year digital childhood archive for my
+              daughter, designed so every photo, voice note, quote, and letter from both parents is saved in plain,
+              readable files that will outlive the app itself.
             </p>
 
             <p>
-              <InlineLink to="/projects/shindara">Shindara</InlineLink>{" "}
-              <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(private · pre-deployment)</span> — A
-              20-year digital childhood archive built with Expo/React Native and Node.js/TypeScript/MongoDB so a
-              daughter can explore connected moments, voice recordings, verbatim quotes, and letters decades from now.
-              Engineered with a Dual-Truth storage layer—pairing a MongoDB{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">$graphLookup</code> memory
-              graph with human-readable Markdown/YAML sidecars next to bit-for-bit original media on private presigned
-              S3/R2 storage so the archive outlives the software (
-              <InlineLink to="/projects/shindara">case study</InlineLink>).
-            </p>
-
-            <p>
-              <InlineLink to="/projects/nova">Nova Agent</InlineLink> — An open-source TypeScript local-first agent
-              monorepo (<code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">runtime</code>,{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">gateway</code>,{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">agent</code>,{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">cli</code>) published on{" "}
-              <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink>. Built with a Fastify
-              WebSocket gateway (CLI &amp; Telegram), OODA self-correction, Piscina worker threads,{" "}
-              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">isolated-vm</code> sandboxes,
-              Playwright browsing, Google Workspace skills, and Markdown + SQLite/HNSW local vector memory (
+              A lot of my independent work explores practical AI tools that stay grounded and useful. I created{" "}
+              <InlineLink to="/projects/nova">Nova Agent</InlineLink> (
+              <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/nova">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/nova">case study</InlineLink>).
-            </p>
-
-            <p>
-              <InlineLink to="/projects/openlaw">OpenLaw</InlineLink> — A citation-grounded legal AI assistant built in
-              Next.js and TypeScript that indexes 320+ sections of the Nigerian Constitution in Pinecone for verifiable
-              section citations, paired with localized Nigerian voice playback via YarnGPT (
+              <InlineLink to="/projects/nova">case study</InlineLink>), an open-source local AI assistant that runs on
+              your machine, remembers in plain Markdown, browses the web, connects to Google Workspace, and recovers
+              when tools fail. I also built <InlineLink to="/projects/openlaw">OpenLaw</InlineLink> (
               <InlineLink href="https://openlaw.live">live</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/openlaw">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/openlaw">case study</InlineLink>).
+              <InlineLink to="/projects/openlaw">case study</InlineLink>) so anyone can ask questions about the
+              Nigerian Constitution and get exact section citations with optional Nigerian voice playback, and{" "}
+              <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (
+              <InlineLink href="https://movieverse.enigmare.xyz/">live</InlineLink> ·{" "}
+              <InlineLink to="/projects/movieverse">case study</InlineLink>) for finding movies and shows by mood
+              instead of titles.
             </p>
 
             <p>
-              <InlineLink to="/projects/money-wrapped">MoneyWrapped</InlineLink> — A 100% on-device financial
-              year-in-review app in TypeScript and Vite. Drop a PDF, CSV, or Excel bank statement (calibrated for OPay,
-              Kuda, and UBA—including in-browser unlocking for password-protected PDFs) and get an animated 10-slide
-              story and shareable PNG poster without your statement ever touching a server (
+              Finally, I care a lot about privacy-first software.{" "}
+              <InlineLink to="/projects/money-wrapped">MoneyWrapped</InlineLink> (
               <InlineLink href="https://money-wrapped.enigmare.xyz/">live</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/money-wrapped">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/money-wrapped">case study</InlineLink>).
-            </p>
-
-            <p>
-              I also built <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (a 4-stage AI movie &amp; TV
-              discovery engine—Groq Llama 3.3 70B prompt expansion, parallel hybrid TMDB fetching, LLM re-ranking, and
-              match reasoning · <InlineLink href="https://movieverse.enigmare.xyz/">live</InlineLink> ·{" "}
-              <InlineLink to="/projects/movieverse">case study</InlineLink>) and{" "}
-              <InlineLink to="/projects/always-secure">Always Secure</InlineLink> (a zero-knowledge secret-sharing tool
-              with client-side Web Crypto AES-256 encryption and burn-on-read Upstash Redis storage ·{" "}
+              <InlineLink to="/projects/money-wrapped">case study</InlineLink>) turns Nigerian bank statements (OPay,
+              Kuda, UBA, or any CSV/Excel) into a Spotify Wrapped–style year in review 100% on your own device—even
+              unlocking password-protected PDFs locally so your financial history never touches a server. And{" "}
+              <InlineLink to="/projects/always-secure">Always Secure</InlineLink> (
               <InlineLink href="https://github.com/abdulwarith001/always-secure">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/always-secure">case study</InlineLink>).
+              <InlineLink to="/projects/always-secure">case study</InlineLink>) encrypts secrets in the browser and
+              burns each link after a single read.
             </p>
           </div>
         </section>

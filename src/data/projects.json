@@ -346,7 +346,7 @@
     "shortDescription": "Private 20-year digital childhood archive with a Dual-Truth storage architecture—pairing a MongoDB memory graph with human-readable Markdown sidecars alongside original media.",
     "pipeline": "Expo React Native capture → Express/Zod API → MongoDB $graphLookup + S3/R2 presigned media + Markdown sidecars",
     "platforms": ["Mobile", "Backend"],
-    "problemObjective": "Conventional photo apps trap family memories in isolated files and proprietary cloud formats that may not survive 15–20 years. Shindara is designed as a private, permanent archive where a daughter can explore connected moments, voice recordings, verbatim quotes, milestones, and letters from both parents long after the software itself evolves.",
+    "problemObjective": "Conventional photo apps trap family memories in isolated files and proprietary cloud formats that may not survive 15–20 years. Shindara is designed as a private, permanent archive where my daughter can explore connected moments, voice recordings, verbatim quotes, milestones, and letters from both parents long after the software itself evolves.",
     "contribution": "Designed and built both the Expo/React Native mobile application and the Node.js/Express/TypeScript backend, including the Dual-Truth storage layer, memory relationship graph, exact-age calculation engine, and private presigned media pipeline.",
     "architectureDecisions": [
       "Implemented a Dual-Truth storage architecture: MongoDB ($graphLookup) powers fast timeline queries and typed memory relationships (part_of, related_to, milestone_of, same_trip_as), while every entry also writes a self-describing Markdown + YAML frontmatter sidecar next to bit-for-bit original media so the archive outlives the app.",
