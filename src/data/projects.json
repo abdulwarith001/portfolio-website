@@ -309,11 +309,12 @@
       "Built a React Native & Expo companion mobile app with audio capture and on-device study reminders synced with the web platform."
     ],
     "evidenceResults": [
-      "Live web application at noteiq.live and companion mobile app published on the Google Play Store."
+      "Grew to over 1,000 active users within 2 months of launch.",
+      "Live web application at noteiq.live and companion mobile app published on both the iOS App Store and Google Play Store."
     ],
     "engineeringHighlights": [
-      "Architected a custom RAG, Whisper transcription, and LLM synthesis pipeline with Paystack credit-based billing.",
-      "Shipped cross-platform web and React Native (Google Play) applications end-to-end."
+      "Grew to over 1,000 active users within 2 months of launch across web, iOS App Store, and Google Play.",
+      "Architected a custom RAG, Whisper transcription, and LLM synthesis pipeline with Paystack credit-based billing."
     ],
     "whatWasDone": [
       "Founded and built an educational platform that converts unstructured notes, PDFs, and audio recordings into clean, active-recall study sets.",
@@ -336,6 +337,44 @@
       "web": "https://noteiq.live",
       "playStore": "https://play.google.com/store/apps/details?id=com.enigmare.noteiq"
     }
+  },
+  {
+    "id": "shindara",
+    "title": "Shindara (Life Archive)",
+    "category": "Mobile · Backend · Private (Pre-Deployment)",
+    "shortDescription": "Private 20-year digital childhood archive with a Dual-Truth storage architecture—pairing a MongoDB memory graph with human-readable Markdown sidecars alongside original media.",
+    "pipeline": "Expo React Native capture → Express/Zod API → MongoDB $graphLookup + S3/R2 presigned media + Markdown sidecars",
+    "platforms": ["Mobile", "Backend"],
+    "problemObjective": "Conventional photo apps trap family memories in isolated files and proprietary cloud formats that may not survive 15–20 years. Shindara is designed as a private, permanent archive where a daughter can explore connected moments, voice recordings, verbatim quotes, milestones, and letters from both parents long after the software itself evolves.",
+    "contribution": "Designed and built both the Expo/React Native mobile application and the Node.js/Express/TypeScript backend, including the Dual-Truth storage layer, memory relationship graph, exact-age calculation engine, and private presigned media pipeline.",
+    "architectureDecisions": [
+      "Implemented a Dual-Truth storage architecture: MongoDB ($graphLookup) powers fast timeline queries and typed memory relationships (part_of, related_to, milestone_of, same_trip_as), while every entry also writes a self-describing Markdown + YAML frontmatter sidecar next to bit-for-bit original media so the archive outlives the app.",
+      "Built private, invite-only access using JWTs in hardware SecureStore, FaceID/TouchID biometric lock (expo-local-authentication), and signed S3/R2 URLs (no public media endpoints).",
+      "Engineered a 3-tab React Native/Expo Router interface (Home timeline, Voice/Moment/Outing capture sheet, and Entities/Milestones/Annual Life Books) with Redux Toolkit, NativeWind, and exact calendar age computation at occurredAt."
+    ],
+    "evidenceResults": [
+      "Built end-to-end across mobile (/mobile) and backend (/backend) with Zod schema validation, S3 presigned uploads, and ZIP archive export (archiver).",
+      "Status: Private family build, currently pre-deployment."
+    ],
+    "engineeringHighlights": [
+      "Engineered a Dual-Truth storage layer pairing a MongoDB $graphLookup relationship graph with human-readable Markdown/YAML sidecars next to original media.",
+      "Built invite-only React Native (Expo) + Node.js/TypeScript architecture with FaceID/TouchID lock, presigned S3/R2 uploads, and voice-first capture."
+    ],
+    "whatWasDone": [
+      "Architected and built the Expo/React Native mobile app with Expo Router, TypeScript, NativeWind, Redux Toolkit, biometric lock, and voice/photo/video memory capture.",
+      "Built the Express/TypeScript/MongoDB backend with Zod validation, $graphLookup relationship graph, AWS S3 presigned URL uploads, Dual-Truth Markdown sidecar generation, and archive export."
+    ],
+    "technologies": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Zod",
+      "AWS S3 / R2"
+    ],
+    "links": {}
   },
   {
     "id": "money-wrapped",
@@ -403,31 +442,74 @@
     }
   },
   {
-    "id": "luckywho",
-    "title": "Luckywho",
-    "category": "Backend · Ledgers & Concurrency",
-    "shortDescription": "High-concurrency digital raffle backend with transactional wallet ledgers and deterministic, verifiable draw randomness.",
-    "pipeline": "Ticket purchase → high-concurrency ledger → verifiable draw audit",
-    "image": "/images/luckywho.png",
-    "problemObjective": "Digital raffle platforms face race conditions during traffic spikes and require transparent, auditable draw mechanics and financial ledgers.",
-    "contribution": "Architected and built the Node.js/Express/MongoDB backend ticketing engine, wallet ledger system, and deterministic draw implementation (Ngozi sequence).",
+    "id": "oyo-ahead",
+    "title": "Oyo Ahead Radio",
+    "category": "Media · Streaming · Full-Stack",
+    "shortDescription": "Full-stack digital radio & media broadcasting platform with live HLS streaming, GeoIP listener analytics, Cloudflare R2/S3 media pipelines, and an analytics admin dashboard.",
+    "pipeline": "Live HLS broadcast + R2/S3 media → Express/MongoDB/Redis API → GeoIP analytics & Admin dashboard",
+    "platforms": ["Web", "Admin", "Backend"],
+    "problemObjective": "Deliver a reliable, live civic radio and digital media platform capable of streaming broadcasts to local and diaspora audiences while giving operators real-time listener geography, engagement metrics, and content management.",
+    "contribution": "Built the complete 3-app platform end-to-end: the public React/TypeScript streaming web app (hls.js), the Node.js/Express 5/TypeScript backend API with MongoDB, Upstash Redis, GeoIP analytics, and S3/R2 media pipelines, and the Redux/Recharts admin dashboard.",
     "architectureDecisions": [
-      "Designed the wallet and ticketing engine to handle concurrent ticket purchases safely without race conditions.",
-      "Implemented the NGOZI SEQUENCE algorithm for deterministic, verifiable randomness paired with complete transactional audit trails."
+      "Separated the platform into three dedicated apps: public HLS streaming client (React 19, Vite, hls.js), modular TypeScript/Express 5 backend (broadcast, content, engagement, analytics, auth, dashboard), and an operations admin dashboard (Redux Toolkit, Recharts, d3-geo).",
+      "Built automated Drive-to-R2 streaming media migration scripts and AWS S3/R2 presigned upload flows to serve audio, video, and images reliably without bloating the API server.",
+      "Added GeoIP listener tracking (geoip-lite), Upstash Redis caching, Zod schema validation, Pino structured logging, and scheduled jobs (node-cron)."
     ],
     "evidenceResults": [
-      "Supported concurrent participant draws with full transactional ledger auditability in production at luckywho.ng."
+      "Live production platform at oyoaheadradio.live serving local and diaspora listeners.",
+      "Complete 3-app TypeScript architecture with live HLS playback, geographic listener analytics, and admin content/broadcast management."
     ],
     "engineeringHighlights": [
-      "Architected backend ticketing and wallet ledger engine handling concurrent draws without race conditions.",
-      "Implemented the NGOZI SEQUENCE algorithm for deterministic, verifiable randomness and transactional auditability."
+      "Built a 3-app live broadcasting platform (public HLS player, Express 5/TypeScript/Redis/MongoDB API, and Recharts/d3-geo admin dashboard).",
+      "Engineered S3/R2 presigned media pipelines, Drive-to-R2 streaming migration scripts, and GeoIP listener analytics."
     ],
     "whatWasDone": [
-      "Designed the backend architecture for a high-traffic digital raffle competition platform.",
-      "Built a secure wallet and ticketing engine capable of handling high concurrency without race conditions.",
-      "Maintained complete transactional ledgers and audit trails for all prize distributions."
+      "Built the public streaming frontend with React 19, TypeScript, Vite, Tailwind CSS, and hls.js.",
+      "Engineered the modular Express 5/TypeScript backend with MongoDB, Upstash Redis, Zod validation, GeoIP analytics, and S3/R2 presigned media storage.",
+      "Built the admin dashboard with Redux Toolkit, Recharts, d3-geo, and live stream monitoring."
     ],
-    "technologies": ["React", "Node.js", "MongoDB", "Express", "Docker"],
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Upstash Redis",
+      "AWS S3 / R2",
+      "HLS.js",
+      "Recharts"
+    ],
+    "links": {
+      "live": "https://oyoaheadradio.live"
+    }
+  },
+  {
+    "id": "luckywho",
+    "title": "Luckywho",
+    "category": "Backend · Multi-Portal · Ledgers",
+    "shortDescription": "Multi-portal digital raffle platform (Consumer, Merchant, SuperAdmin) with high-concurrency wallet ledgers, Redis rate limiting, verifiable draw randomness, and a Next.js v2 frontend.",
+    "pipeline": "Consumer / Merchant / Admin portals → Express 5 + Redis + MongoDB ledger → verifiable draw audit",
+    "image": "/images/luckywho.png",
+    "problemObjective": "Digital raffle platforms face race conditions during traffic spikes and require strict separation across consumer, merchant, and superadmin operations alongside transparent, auditable draw mechanics and financial ledgers.",
+    "contribution": "Architected and built the TypeScript/Express 5/MongoDB backend across all three portals (consumer, merchant, admin), the Redis-backed rate limiting and wallet/ticketing ledger engine, Jest/Supertest integration test suite, and the Next.js/Redux Toolkit v2 web app.",
+    "architectureDecisions": [
+      "Structured the backend into isolated consumer, merchant, and admin portals over shared core modules (wallet, order, ticket, competition, bank, referral, notification, event-tasks) with Zod validation and Pino logging.",
+      "Built the wallet and seeded ticket engine with collision avoidance, O(1) verification, and Redis (ioredis / Upstash) rate limiting to handle concurrent peak draws without database lock contention.",
+      "Covered 15 core domains with automated Jest and Supertest suites, integrated Terraswitch payments and PDF receipt generation (pdfkit), and built the Next.js 16 + Redux Toolkit v2 frontend."
+    ],
+    "evidenceResults": [
+      "Production multi-portal platform at luckywho.ng with complete transactional ledger auditability and 15 tested backend domains."
+    ],
+    "engineeringHighlights": [
+      "Architected a 3-portal (Consumer, Merchant, Admin) TypeScript/Express 5 backend with Redis rate limiting, wallet ledgers, and 15-module Jest/Supertest coverage.",
+      "Implemented seeded O(1) ticket verification and deterministic draw randomness alongside a Next.js + Redux Toolkit v2 frontend."
+    ],
+    "whatWasDone": [
+      "Designed and built the multi-portal backend architecture (consumer, merchant, admin) in TypeScript, Express 5, MongoDB, and Redis.",
+      "Built a concurrency-safe wallet and ticketing engine with O(1) verification and complete transactional audit trails.",
+      "Built the Next.js + Redux Toolkit v2 frontend and 15-domain Jest/Supertest test suite."
+    ],
+    "technologies": ["TypeScript", "Next.js", "Node.js", "Express", "MongoDB", "Redis", "Jest", "Docker"],
     "links": {
       "live": "https://luckywho.ng"
     }
