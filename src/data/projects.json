@@ -201,44 +201,43 @@
   {
     "id": "nova",
     "title": "Nova Agent",
-    "category": "AI Infrastructure · CLI & Runtime",
-    "shortDescription": "Open-source local autonomous agent runtime with a continuous OODA self-correction loop, parallel worker-thread execution, and persistent Markdown memory.",
-    "pipeline": "OODA loop → Piscina worker threads → tool execution → Markdown memory",
+    "category": "AI Infrastructure · Local Agent Runtime · npm",
+    "shortDescription": "Open-source local-first TypeScript autonomous agent monorepo (runtime, gateway, agent, CLI) with an OODA reasoning loop, isolated-vm & Piscina worker threads, Playwright browsing, and local Markdown + HNSW vector memory.",
+    "pipeline": "CLI / Telegram / WebSocket → Fastify Gateway → OODA Engine → Piscina + isolated-vm + Playwright / Google Workspace",
     "platforms": ["CLI / Node.js"],
-    "images": {
-      "default": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80"
-    },
-    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
-    "problemObjective": "Local autonomous agents frequently stall on single tool failures or block on sequential I/O when orchestrating multi-step scripting, browsing, and API workflows.",
-    "contribution": "Designed and built the Node.js agent runtime, OODA recovery loop, parallel worker-thread pool, Markdown persistence layer, CLI, and WebSocket server, and published it as an open-source npm package.",
+    "problemObjective": "Most AI assistants are cloud-locked, reactive single-turn wrappers that stall on tool failures and hide agent state in opaque databases. Nova is built as a local-first, auditable autonomous runtime that plans, self-corrects, and executes parallel workflows directly on the user's machine.",
+    "contribution": "Architected and built the 4-workspace TypeScript monorepo (runtime, gateway, agent, cli), OODA reasoning loop, Fastify WebSocket gateway, sandboxed Piscina/isolated-vm execution layer, Markdown + SQLite/HNSW memory store, Playwright & Google Workspace skills, and published it publicly on npm (novaa-agent).",
     "architectureDecisions": [
-      "Implemented a continuous OODA (Observe, Orient, Decide, Act) control loop so the runtime inspects tool failures and adapts execution plans instead of terminating on first error.",
-      "Offloaded concurrent browsing, scripting, and API calls to Node.js worker threads managed via Piscina to avoid blocking the main orchestration loop.",
-      "Designed a Markdown-first persistent memory store for human-inspectable long-term goals and execution history, exposed over both CLI and WebSocket interfaces."
+      "Structured as a 4-workspace TypeScript monorepo (runtime, gateway, agent, cli) exposed over a Fastify + WebSocket gateway supporting CLI, Telegram (with live progress streaming and proactive reminders), and external WebSocket clients.",
+      "Implemented a continuous OODA reasoning loop (Observe → Orient with scoring & risk → Decide → Act) alongside a proactive cron/heartbeat scheduler (node-cron, cron-parser) for recurring autonomous tasks.",
+      "Isolated tool execution using Piscina worker threads and isolated-vm sandboxes behind a capability-based permission system with optional manual approval for high-risk actions.",
+      "Combined human-readable Markdown memory (gray-matter) with local SQLite (better-sqlite3 + Drizzle ORM) and HNSW vector search (hnswlib-node), supporting both Anthropic and OpenAI SDKs plus Playwright browser automation and native Google Workspace (Gmail, Calendar, Drive) skills."
     ],
     "evidenceResults": [
-      "Published as an open-source npm package (novaa-agent) with full source code on GitHub.",
-      "Supports parallel multi-tool execution via Piscina worker threads and external client integrations via WebSocket and Telegram API."
+      "Published publicly on npm as novaa-agent (installable via npm install -g novaa-agent) with full MIT-licensed source on GitHub.",
+      "Backed by Vitest unit and integration test suites, automated release/version-sync scripts, and end-to-end runnable demos (browser, memory, multi-agent, reminders)."
     ],
     "engineeringHighlights": [
-      "Built a continuous OODA self-correction loop for automated recovery on multi-step tool failures.",
-      "Engineered parallel execution via Node.js worker threads (Piscina), persistent Markdown memory, and published as an open-source npm package."
+      "Built a 4-workspace TypeScript monorepo (runtime, gateway, agent, cli) with Fastify WebSockets, OODA self-correction, and proactive cron scheduling.",
+      "Engineered Piscina worker-thread + isolated-vm sandboxed execution, Markdown + SQLite/HNSW local memory, Playwright browsing, and Google Workspace tools—published on npm (novaa-agent)."
     ],
     "whatWasDone": [
-      "Built a high-performance autonomous agent capable of executing complex multi-step workflows locally with minimal supervision.",
-      "Integrated a continuous OODA loop enabling real-time recovery and adaptive decision-making upon tool failures.",
-      "Engineered parallel worker execution via Piscina for simultaneous browsing, scripting, and API communication.",
-      "Designed a Markdown-first persistent memory architecture storing long-term goals, execution history, and context safely.",
-      "Packaged the engine as an open-source npm module with CLI interface and WebSocket server for external client integration."
+      "Architected a 4-workspace TypeScript monorepo (runtime, gateway, agent, cli) with Fastify + WebSocket gateway, CLI (commander), and Telegram channel.",
+      "Implemented the OODA reasoning engine, capability-based security model, Piscina worker threads, and isolated-vm execution sandboxes.",
+      "Built local Markdown + better-sqlite3 / Drizzle ORM + hnswlib-node vector memory, Playwright browser automation, and Google Workspace (Gmail, Calendar, Drive) integrations.",
+      "Published as an MIT-licensed npm package (novaa-agent) with Vitest unit & integration test suites."
     ],
     "technologies": [
+      "TypeScript",
       "Node.js",
+      "Fastify",
       "Piscina",
-      "Worker Threads",
-      "WebSocket",
-      "CLI",
-      "Telegram API",
-      "Markdown Memory"
+      "isolated-vm",
+      "Playwright",
+      "SQLite / Drizzle",
+      "HNSWLib",
+      "Anthropic & OpenAI SDKs",
+      "Vitest"
     ],
     "links": {
       "github": "https://github.com/abdulwarith001/nova",

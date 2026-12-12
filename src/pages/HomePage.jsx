@@ -386,10 +386,15 @@ const SimpleWebsite = () => {
             </p>
 
             <p>
-              <InlineLink to="/projects/nova">Nova Agent</InlineLink> — An open-source Node.js autonomous agent runtime
-              published on <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink> with a
-              continuous OODA self-correction loop for recovering from tool failures, parallel worker threads via
-              Piscina, a WebSocket server, and Markdown-first persistent memory (
+              <InlineLink to="/projects/nova">Nova Agent</InlineLink> — An open-source TypeScript local-first agent
+              monorepo (<code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">runtime</code>,{" "}
+              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">gateway</code>,{" "}
+              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">agent</code>,{" "}
+              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">cli</code>) published on{" "}
+              <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink>. Built with a Fastify
+              WebSocket gateway (CLI &amp; Telegram), OODA self-correction, Piscina worker threads,{" "}
+              <code className="font-mono text-sm text-neutral-900 dark:text-neutral-200">isolated-vm</code> sandboxes,
+              Playwright browsing, Google Workspace skills, and Markdown + SQLite/HNSW local vector memory (
               <InlineLink href="https://github.com/abdulwarith001/nova">GitHub</InlineLink> ·{" "}
               <InlineLink to="/projects/nova">case study</InlineLink>).
             </p>
