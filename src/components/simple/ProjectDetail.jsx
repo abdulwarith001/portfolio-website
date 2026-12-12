@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sun, Moon, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
+import ThemeToggle from "../common/ThemeToggle";
 
 const InlineLink = ({ href, to, children }) => {
   const classes =
@@ -27,12 +28,6 @@ const InlineLink = ({ href, to, children }) => {
 };
 
 const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof document !== "undefined") {
-      return document.documentElement.classList.contains("dark");
-    }
-    return true;
-  });
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeTab, setActiveTab] = useState(() => {
     return project?.platforms && project.platforms.includes("Web")
@@ -55,26 +50,6 @@ const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    if (next) {
-      document.documentElement.classList.add("dark");
-      try {
-        localStorage.setItem("theme", "dark");
-      } catch {
-        // ignore
-      }
-    } else {
-      document.documentElement.classList.remove("dark");
-      try {
-        localStorage.setItem("theme", "light");
-      } catch {
-        // ignore
-      }
-    }
-  };
 
   const copyOllama = async () => {
     if (!project?.ollamaCmd) return;
@@ -115,16 +90,8 @@ const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
         className="pointer-events-none fixed inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(0,0,0,0.035),transparent)] dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(255,255,255,0.065),transparent)]"
       />
 
-      {/* Floating Light/Dark Theme Toggle */}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        className="fixed right-4 top-4 md:right-6 md:top-6 z-40 w-9 h-9 rounded-full flex items-center justify-center bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-all active:scale-95"
-      >
-        {isDark ? <Sun size={15} /> : <Moon size={15} />}
-      </button>
+      {/* Floating Lightbulb / Night Mode Toggle */}
+      <ThemeToggle />
 
       {/* Main Single-Column Editorial Container */}
       <main id="top" className="relative mx-auto w-full max-w-2xl px-6 pt-16 md:pt-24 pb-24 animate-fade-in">
