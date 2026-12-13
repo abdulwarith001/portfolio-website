@@ -2,8 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Copy, Check } from "lucide-react";
 import ThemeToggle from "../components/ThemeToggle";
+import { trackEvent } from "../lib/analytics";
 
-const InlineLink = ({ href, to, children }) => {
+const InlineLink = ({ href, to, children, projectId }) => {
   const classes =
     "font-medium text-neutral-950 dark:text-white underline decoration-neutral-300 dark:decoration-neutral-700 underline-offset-4 hover:decoration-neutral-950 dark:hover:decoration-white transition-colors";
 
@@ -20,6 +21,14 @@ const InlineLink = ({ href, to, children }) => {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() =>
+        trackEvent("outbound_link_clicked", {
+          url: href,
+          label: typeof children === "string" ? children : undefined,
+          project: projectId,
+          source: "case_study",
+        })
+      }
       className={classes}
     >
       {children}
@@ -55,6 +64,7 @@ const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
     if (!project?.ollamaCmd) return;
     try {
       await navigator.clipboard.writeText(project.ollamaCmd);
+      trackEvent("ollama_cmd_copied", { source: "case_study", project: project.id });
       setCopiedCmd(true);
       setTimeout(() => setCopiedCmd(false), 2000);
     } catch {
@@ -125,20 +135,20 @@ const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
           {project.links && Object.keys(project.links).length > 0 && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-base">
               {project.links.huggingFace && (
-                <InlineLink href={project.links.huggingFace}>Hugging Face ↗</InlineLink>
+                <InlineLink href={project.links.huggingFace} projectId={project.id}>Hugging Face ↗</InlineLink>
               )}
-              {project.links.web && <InlineLink href={project.links.web}>Visit web ↗</InlineLink>}
-              {project.links.live && <InlineLink href={project.links.live}>Live app ↗</InlineLink>}
+              {project.links.web && <InlineLink href={project.links.web} projectId={project.id}>Visit web ↗</InlineLink>}
+              {project.links.live && <InlineLink href={project.links.live} projectId={project.id}>Live app ↗</InlineLink>}
               {project.links.playStore && (
-                <InlineLink href={project.links.playStore}>Google Play ↗</InlineLink>
+                <InlineLink href={project.links.playStore} projectId={project.id}>Google Play ↗</InlineLink>
               )}
-              {project.links.npm && <InlineLink href={project.links.npm}>npm ↗</InlineLink>}
-              {project.links.github && <InlineLink href={project.links.github}>GitHub ↗</InlineLink>}
+              {project.links.npm && <InlineLink href={project.links.npm} projectId={project.id}>npm ↗</InlineLink>}
+              {project.links.github && <InlineLink href={project.links.github} projectId={project.id}>GitHub ↗</InlineLink>}
               {project.links.githubBackend && (
-                <InlineLink href={project.links.githubBackend}>Backend GitHub ↗</InlineLink>
+                <InlineLink href={project.links.githubBackend} projectId={project.id}>Backend GitHub ↗</InlineLink>
               )}
               {project.links.githubMobile && (
-                <InlineLink href={project.links.githubMobile}>Mobile GitHub ↗</InlineLink>
+                <InlineLink href={project.links.githubMobile} projectId={project.id}>Mobile GitHub ↗</InlineLink>
               )}
               {project.links.paper && (
                 <InlineLink to={project.links.paper}>Tokenizer report →</InlineLink>

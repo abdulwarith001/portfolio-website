@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Copy, Check, Loader2, CheckCircle2, AlertCircle, X } from "lucide-react";
 import SEO from "../components/SEO";
 import ThemeToggle from "../components/ThemeToggle";
+import { trackEvent } from "../lib/analytics";
 
 const CONTACT_EMAIL = "abdulwarith@enigmare.xyz";
 const OLLAMA_CMD = "ollama run hf.co/enigmare/nylon-v1";
@@ -20,12 +21,22 @@ const InlineLink = ({ href, to, children, download }) => {
   }
 
   const isExternal = href?.startsWith("http");
+  const handleClick = () => {
+    const label = typeof children === "string" ? children : undefined;
+    if (download) {
+      trackEvent("cv_clicked", { url: href, label: label || "CV", source: "home" });
+    } else if (isExternal || href?.startsWith("mailto:")) {
+      trackEvent("outbound_link_clicked", { url: href, label, source: "home" });
+    }
+  };
+
   return (
     <a
       href={href}
       download={download}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
+      onClick={handleClick}
       className={classes}
     >
       {children}
@@ -69,10 +80,13 @@ const SimpleWebsite = () => {
     };
   }, [showHireForm]);
 
-  const copyText = async (text, setter) => {
+  const copyText = async (text, setter, eventName) => {
     try {
       await navigator.clipboard.writeText(text);
       setter(true);
+      if (eventName) {
+        trackEvent(eventName, { source: "home" });
+      }
       setTimeout(() => setter(false), 2000);
     } catch {
       // clipboard restricted
@@ -112,6 +126,7 @@ const SimpleWebsite = () => {
       });
       const result = await res.json();
       if (result.success) {
+        trackEvent("hire_form_submitted");
         setFormStatus("success");
         setFormData({ name: "", email: "", message: "" });
       } else {
@@ -185,6 +200,7 @@ const SimpleWebsite = () => {
                 setFormError("");
                 if (formStatus === "error") setFormStatus("idle");
                 setShowHireForm(true);
+                trackEvent("hire_modal_opened");
               }}
               aria-haspopup="dialog"
               className="font-medium text-neutral-950 dark:text-white underline decoration-neutral-400 dark:decoration-neutral-600 underline-offset-4 hover:decoration-neutral-950 dark:hover:decoration-white transition-colors"
@@ -227,7 +243,7 @@ const SimpleWebsite = () => {
               </code>
               <button
                 type="button"
-                onClick={() => copyText(OLLAMA_CMD, setCopiedOllama)}
+                onClick={() => copyText(OLLAMA_CMD, setCopiedOllama, "ollama_cmd_copied")}
                 className="inline-flex items-center space-x-1 text-[11px] font-sans font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white shrink-0 transition-colors"
                 aria-label="Copy Ollama command"
               >
@@ -434,7 +450,7 @@ const SimpleWebsite = () => {
             <InlineLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</InlineLink>{" "}
             <button
               type="button"
-              onClick={() => copyText(CONTACT_EMAIL, setCopiedEmail)}
+              onClick={() => copyText(CONTACT_EMAIL, setCopiedEmail, "email_copied")}
               className="inline-flex items-center space-x-1 align-baseline px-2 py-0.5 text-xs font-mono rounded-md bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors"
               aria-label="Copy email address"
             >

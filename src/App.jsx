@@ -1,11 +1,22 @@
-import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import ResearchIndexPage from "./pages/ResearchIndexPage";
 import NylonPaperPage from "./pages/NylonPaperPage";
 import DataCurationPaperPage from "./pages/DataCurationPaperPage";
 import SEO from "./components/SEO";
+import { trackPageView } from "./lib/analytics";
+
+const PostHogPageView = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView(location.pathname, location.search);
+  }, [location.pathname, location.search]);
+
+  return null;
+};
 
 const NotFoundPage = () => (
   <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#050505] dark:text-[#e8e8e8] flex flex-col items-center justify-center px-6 text-center space-y-5">
@@ -27,6 +38,7 @@ const NotFoundPage = () => (
 function App() {
   return (
     <BrowserRouter>
+      <PostHogPageView />
       <Routes>
         <Route path="/" element={<HomePage />} />
         {/* Technical Reports */}
