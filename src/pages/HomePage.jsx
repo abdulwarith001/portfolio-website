@@ -405,16 +405,18 @@ const SimpleWebsite = () => {
           </h2>
 
           <p className="text-base md:text-[17.5px] leading-relaxed">
-            <span className="font-medium text-neutral-950 dark:text-white">Languages:</span> TypeScript, JavaScript
-            (ESNext), Python, SQL, Bash.{" "}
+            <span className="font-medium text-neutral-950 dark:text-white">Languages:</span> TypeScript, JavaScript,
+            Python, SQL, Bash.{" "}
             <span className="font-medium text-neutral-950 dark:text-white">Backend &amp; Data:</span> Node.js, Express,
-            PostgreSQL, MongoDB, Redis, REST APIs, WebSockets, payment and ledger integrations (Remita, Terraswitch,
-            Paystack).{" "}
+            Fastify, PostgreSQL, MongoDB, Redis, SQLite (Drizzle), REST APIs, WebSockets, payment &amp; ledger
+            integrations (Paystack, banking APIs).{" "}
             <span className="font-medium text-neutral-950 dark:text-white">Frontend &amp; Mobile:</span> React, Next.js,
             React Native, Expo, Redux Toolkit, Tailwind CSS.{" "}
-            <span className="font-medium text-neutral-950 dark:text-white">AI &amp; Infrastructure:</span> PyTorch, LLM
-            pretraining &amp; SFT/DPO alignment, byte-level BPE tokenization, RAG (Pinecone), Docker, AWS (EC2, S3),
-            GitHub Actions, Linux.
+            <span className="font-medium text-neutral-950 dark:text-white">AI &amp; Automation:</span> PyTorch, LLM
+            pretraining &amp; SFT/DPO, byte-level BPE tokenization, RAG (Pinecone), OpenAI &amp; Anthropic SDKs,
+            Playwright.{" "}
+            <span className="font-medium text-neutral-950 dark:text-white">Infrastructure &amp; Testing:</span> Docker,
+            AWS (EC2, S3), Cloudflare R2, GitHub Actions, Jest, Vitest, Supertest, Linux.
           </p>
         </section>
 
