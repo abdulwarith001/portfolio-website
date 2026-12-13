@@ -358,7 +358,9 @@ const SimpleWebsite = () => {
               <InlineLink to="/projects/oyo-ahead">case study</InlineLink>), a live digital radio and video
               broadcasting platform for local and diaspora listeners with a real-time audience dashboard. On a much
               more personal note, I’m also building <InlineLink to="/projects/shindara">Shindara</InlineLink>{" "}
-              <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(private · pre-deployment)</span> (
+              <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(pre-deployment)</span> (
+              <InlineLink href="https://github.com/abdulwarith001/shindara-backend">backend</InlineLink> ·{" "}
+              <InlineLink href="https://github.com/abdulwarith001/shindara-mobile">mobile</InlineLink> ·{" "}
               <InlineLink to="/projects/shindara">case study</InlineLink>)—a 20-year digital childhood archive for my
               daughter, designed so every photo, voice note, quote, and letter from both parents is saved in plain,
               readable files that will outlive the app itself.

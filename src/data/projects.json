@@ -342,7 +342,7 @@
   {
     "id": "shindara",
     "title": "Shindara (Life Archive)",
-    "category": "Mobile · Backend · Private (Pre-Deployment)",
+    "category": "Mobile · Backend · Pre-Deployment",
     "shortDescription": "Private 20-year digital childhood archive with a Dual-Truth storage architecture—pairing a MongoDB memory graph with human-readable Markdown sidecars alongside original media.",
     "pipeline": "Expo React Native capture → Express/Zod API → MongoDB $graphLookup + S3/R2 presigned media + Markdown sidecars",
     "platforms": ["Mobile", "Backend"],
@@ -355,7 +355,7 @@
     ],
     "evidenceResults": [
       "Built end-to-end across mobile (/mobile) and backend (/backend) with Zod schema validation, S3 presigned uploads, and ZIP archive export (archiver).",
-      "Status: Private family build, currently pre-deployment."
+      "Open-source backend and mobile repositories on GitHub; currently pre-deployment."
     ],
     "engineeringHighlights": [
       "Engineered a Dual-Truth storage layer pairing a MongoDB $graphLookup relationship graph with human-readable Markdown/YAML sidecars next to original media.",
@@ -375,7 +375,10 @@
       "Zod",
       "AWS S3 / R2"
     ],
-    "links": {}
+    "links": {
+      "githubBackend": "https://github.com/abdulwarith001/shindara-backend",
+      "githubMobile": "https://github.com/abdulwarith001/shindara-mobile"
+    }
   },
   {
     "id": "money-wrapped",

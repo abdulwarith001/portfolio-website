@@ -134,6 +134,12 @@ const ProjectDetail = ({ project, onClose, prevProject, nextProject }) => {
               )}
               {project.links.npm && <InlineLink href={project.links.npm}>npm ↗</InlineLink>}
               {project.links.github && <InlineLink href={project.links.github}>GitHub ↗</InlineLink>}
+              {project.links.githubBackend && (
+                <InlineLink href={project.links.githubBackend}>Backend GitHub ↗</InlineLink>
+              )}
+              {project.links.githubMobile && (
+                <InlineLink href={project.links.githubMobile}>Mobile GitHub ↗</InlineLink>
+              )}
               {project.links.paper && (
                 <InlineLink to={project.links.paper}>Tokenizer report →</InlineLink>
               )}
