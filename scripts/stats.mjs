@@ -191,13 +191,15 @@ async function main() {
         coalesce(nullIf(properties.$geoip_country_code, ''), '-') AS country,
         coalesce(nullIf(properties.referral_tag, ''), '-') AS ref_tag,
         coalesce(nullIf(properties.$referring_domain, ''), 'Direct') AS referrer,
-        coalesce(nullIf(properties.project, ''), nullIf(properties.label, ''), nullIf(properties.url, ''), '-') AS detail
+        coalesce(nullIf(properties.project, ''), nullIf(properties.label, ''), nullIf(properties.url, ''), '-') AS detail,
+        toFloatOrNull(toString(properties.$prev_pageview_duration)) AS leave_duration_s,
+        toFloatOrNull(toString(properties.$prev_pageview_max_scroll_percentage)) AS max_scroll
       FROM events
       WHERE timestamp >= now() - INTERVAL ${days} DAY
-        AND event NOT IN ('$pageleave', '$web_vitals', '$autocapture')
+        AND event NOT IN ('$web_vitals', '$autocapture')
         ${hostWhere}
       ORDER BY timestamp DESC
-      LIMIT 150
+      LIMIT 250
     `),
   ]);
 
@@ -229,13 +231,28 @@ async function main() {
 
   const byVisitor = new Map();
   for (const row of recent) {
-    const [distinctId, ts, ev, p, city, country, refTag, referrer, detail] = row;
+    const [
+      distinctId,
+      ts,
+      ev,
+      p,
+      city,
+      country,
+      refTag,
+      referrer,
+      detail,
+      leaveDurationS,
+      maxScroll,
+    ] = row;
     if (!byVisitor.has(distinctId)) {
       byVisitor.set(distinctId, {
         city,
         country,
         refTag: refTag !== "-" ? refTag : null,
         referrer,
+        maxScroll: null,
+        leaveDurationSec: 0,
+        allTimestamps: [],
         events: [],
       });
     }
@@ -243,36 +260,61 @@ async function main() {
     if (!entry.refTag && refTag !== "-") entry.refTag = refTag;
     if (entry.city === "-" && city !== "-") entry.city = city;
     if (entry.country === "-" && country !== "-") entry.country = country;
-    entry.events.push({ ts, ev, p, detail });
+    if (entry.referrer === "Direct" && referrer !== "Direct") entry.referrer = referrer;
+
+    const ms = new Date(ts).getTime();
+    if (Number.isFinite(ms)) entry.allTimestamps.push(ms);
+
+    if (typeof maxScroll === "number" && Number.isFinite(maxScroll)) {
+      const pct = Math.min(100, Math.max(0, Math.round(maxScroll * 100)));
+      if (entry.maxScroll === null || pct > entry.maxScroll) {
+        entry.maxScroll = pct;
+      }
+    }
+
+    if (typeof leaveDurationS === "number" && Number.isFinite(leaveDurationS) && leaveDurationS > 0) {
+      entry.leaveDurationSec += leaveDurationS;
+    }
+
+    if (ev !== "$pageleave") {
+      entry.events.push({ ts, ev, p, detail });
+    }
   }
 
-  const formatDuration = (ms) => {
-    const secs = Math.max(0, Math.round(ms / 1000));
+  const formatDuration = (totalSecs) => {
+    const secs = Math.max(0, Math.round(totalSecs));
     if (secs < 60) return `${secs}s`;
     const mins = Math.floor(secs / 60);
     const rem = secs % 60;
     return rem ? `${mins}m ${rem}s` : `${mins}m`;
   };
 
-  const journeys = Array.from(byVisitor.values()).slice(0, 10);
+  const journeys = Array.from(byVisitor.values())
+    .filter((v) => v.events.length > 0)
+    .slice(0, 10);
+
   printSection("Visitor Journeys (Last 10 Visitors)", journeys, (v) => {
     const ordered = [...v.events].reverse();
-    const firstTime = new Date(ordered[0].ts).getTime();
-    const lastTime = new Date(ordered[ordered.length - 1].ts).getTime();
-    const duration = Number.isFinite(lastTime - firstTime) ? formatDuration(lastTime - firstTime) : "0s";
+    const minTs = Math.min(...v.allTimestamps);
+    const maxTs = Math.max(...v.allTimestamps);
+    const spanSecs = Number.isFinite(maxTs - minTs) ? (maxTs - minTs) / 1000 : 0;
+    const durationSecs = v.leaveDurationSec > 0 ? v.leaveDurationSec : spanSecs;
+    const duration = durationSecs > 0 ? formatDuration(durationSecs) : "<1s (no leave yet)";
     const lastSeen = String(ordered[ordered.length - 1].ts).replace("T", " ").slice(0, 16);
     const loc = `${v.city}, ${v.country}`;
     const refPart = v.refTag ? ` | ref=${v.refTag}` : "";
+    const scrollPart = v.maxScroll !== null ? ` | scrolled ${v.maxScroll}%` : "";
     const steps = ordered.map(({ ev, p, detail }) => {
       if (ev === "$pageview") return p;
       return detail !== "-" ? `${ev}(${detail})` : ev;
     });
-    return `${lastSeen} | ${loc}${refPart} | via ${v.referrer} | ${duration}\n    ↳ ${steps.join(" → ")}`;
+    return `${lastSeen} | ${loc}${refPart} | via ${v.referrer} | ${duration}${scrollPart}\n    ↳ ${steps.join(" → ")}`;
   });
 
+  const visibleRecent = recent.filter(([, , ev]) => ev !== "$pageleave").slice(0, 15);
   printSection(
     "Recent Activity (Last 15)",
-    recent.slice(0, 15),
+    visibleRecent,
     ([, ts, ev, p, city, country, refTag, , detail]) => {
       const time = String(ts).replace("T", " ").slice(0, 19);
       const loc = `${city}, ${country}`;
