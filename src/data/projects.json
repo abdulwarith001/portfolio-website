@@ -5,7 +5,9 @@
     "category": "AI Infrastructure · Foundation Model",
     "shortDescription": "End-to-end 338M-parameter autoregressive language model pretrained from scratch on 5.36B tokens, aligned via SFT and DPO, and released as open weights runnable locally via Ollama.",
     "pipeline": "5.36B Tokens → 2× RTX 5090 (<$100) → SFT / DPO → GGUF & Ollama",
-    "platforms": ["Overview"],
+    "platforms": [
+      "Overview"
+    ],
     "image": "/images/nylon-v1.png",
     "isFeaturedModel": true,
     "ollamaCmd": "ollama run hf.co/enigmare/nylon-v1",
@@ -116,7 +118,9 @@
     "category": "AI Infrastructure · Subword Tokenization · Technical Report",
     "shortDescription": "Hardware-aligned byte-level BPE with domain-aware pretokenization for compact language models.",
     "pipeline": "501.2 MB Multi-Domain Corpus → Domain Pretokenization Regex → Inverted Pair Index (52.79s) → V=65,536 uint16 Shards",
-    "platforms": ["Python / Systems Research"],
+    "platforms": [
+      "Python / Systems Research"
+    ],
     "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
     "isFeaturedResearch": true,
     "paperUrl": "/technical-reports/nylon-tokenizer",
@@ -154,7 +158,10 @@
     "category": "Fintech · Core Banking & Payroll ERP",
     "shortDescription": "Fintech platform and B2B payroll ERP spanning digital wallets, money transfers, double-entry ledgers, budgeting/expense tracking, and automated Nigerian PAYE payroll.",
     "pipeline": "React Native v2 & ERP clients → Express/TypeScript APIs → double-entry ledger, idempotency & webhook jobs",
-    "platforms": ["Web", "Mobile"],
+    "platforms": [
+      "Web",
+      "Mobile"
+    ],
     "images": {
       "web": "/images/paypaxe.png",
       "mobile": "/images/paypaxe-app.png"
@@ -204,7 +211,9 @@
     "category": "AI Infrastructure · Local Agent Runtime · npm",
     "shortDescription": "Open-source local-first TypeScript autonomous agent monorepo (runtime, gateway, agent, CLI) with an OODA reasoning loop, isolated-vm & Piscina worker threads, Playwright browsing, and local Markdown + HNSW vector memory.",
     "pipeline": "CLI / Telegram / WebSocket → Fastify Gateway → OODA Engine → Piscina + isolated-vm + Playwright / Google Workspace",
-    "platforms": ["CLI / Node.js"],
+    "platforms": [
+      "CLI / Node.js"
+    ],
     "problemObjective": "Most AI assistants are cloud-locked, reactive single-turn wrappers that stall on tool failures and hide agent state in opaque databases. Nova is built as a local-first, auditable autonomous runtime that plans, self-corrects, and executes parallel workflows directly on the user's machine.",
     "contribution": "Architected and built the 4-workspace TypeScript monorepo (runtime, gateway, agent, cli), OODA reasoning loop, Fastify WebSocket gateway, sandboxed Piscina/isolated-vm execution layer, Markdown + SQLite/HNSW memory store, Playwright & Google Workspace skills, and published it publicly on npm (novaa-agent).",
     "architectureDecisions": [
@@ -250,7 +259,9 @@
     "category": "AI · RAG · Legal Tech",
     "shortDescription": "Citation-grounded AI legal assistant built for the Nigerian Constitution with vector retrieval across 320+ sections and localized voice synthesis.",
     "pipeline": "Constitutional ingestion → Pinecone embeddings → grounded RAG → streaming + voice",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "images": {
       "default": "/images/openlaw.png"
     },
@@ -295,7 +306,10 @@
     "category": "Full-Stack · AI · Mobile",
     "shortDescription": "AI study platform turning uploaded documents and notes into summaries, quizzes, flashcards, and AI-generated podcasts—grown to 1,000+ active users in 2 months across web, iOS, and Android.",
     "pipeline": "File / note upload → background task workers → OpenAI synthesis → summaries, quizzes, flashcards & podcasts",
-    "platforms": ["Web", "Mobile"],
+    "platforms": [
+      "Web",
+      "Mobile"
+    ],
     "images": {
       "web": "/images/noteiq.png",
       "mobile": "/images/noteiq-app.png"
@@ -345,7 +359,10 @@
     "category": "Mobile · Backend · Pre-Deployment",
     "shortDescription": "Private 20-year digital childhood archive with a Dual-Truth storage architecture—pairing a MongoDB memory graph with human-readable Markdown sidecars alongside original media.",
     "pipeline": "Expo React Native capture → Express/Zod API → MongoDB $graphLookup + S3/R2 presigned media + Markdown sidecars",
-    "platforms": ["Mobile", "Backend"],
+    "platforms": [
+      "Mobile",
+      "Backend"
+    ],
     "problemObjective": "Conventional photo apps trap family memories in isolated files and proprietary cloud formats that may not survive 15–20 years. Shindara is designed as a private, permanent archive where my daughter can explore connected moments, voice recordings, verbatim quotes, milestones, and letters from both parents long after the software itself evolves.",
     "contribution": "Designed and built both the Expo/React Native mobile application and the Node.js/Express/TypeScript backend, including the Dual-Truth storage layer, memory relationship graph, exact-age calculation engine, and private presigned media pipeline.",
     "architectureDecisions": [
@@ -381,12 +398,68 @@
     }
   },
   {
+    "id": "macpeek",
+    "title": "MacPeek",
+    "category": "Systems · Native macOS / iOS · Security",
+    "shortDescription": "Pure-Swift, zero-dependency, strictly local remote control app for Mac (60 fps mirroring, automatic display wake, Face ID lock) plus an optional EShare Android TV remote.",
+    "pipeline": "ScreenCaptureKit (NV12) → VideoToolbox H.264 → TLS 1.2 ECDHE-PSK (TCP 5910) → iOS Trackpad & CGEvent Injection",
+    "platforms": [
+      "macOS & iOS",
+      "Android TV (optional)"
+    ],
+    "image": "/images/macpeek.png",
+    "problemObjective": "Existing remote desktop tools rely on cloud relays, subscriptions, or heavy third-party frameworks. MacPeek was built as a free, private, LAN-first tool to mirror, wake, and control a Mac (and optionally an EShare Android TV) directly from an iPhone.",
+    "contribution": "Designed and engineered the entire suite solo with zero third-party packages: macOS menu-bar host (MacPeekHost), iOS SwiftUI client with biometric app lock (MacPeek), shared binary protocol (StreamProtocol.swift), optional ~29 KB pure-Java Android TV helper APK (MacPeekTV), unit tests, agent-first documentation, and live landing page.",
+    "architectureDecisions": [
+      "Streamed native NV12 frames from ScreenCaptureKit directly into VideoToolbox hardware H.264 encoding with zero RGB detour, paired with native CGEvent mouse, scroll, keyboard, and modifier-bar injection.",
+      "Wrapped TCP port 5910 in TLS 1.2 ECDHE-PSK (ChaCha20-Poly1305) with rotating 6-digit pairing PINs (120s TTL, 5-attempt lockout) and 256-bit random device keys stored exclusively in the Apple Keychain.",
+      "Handled sleeping Macs via IOPMAssertionDeclareUserActivity right after authentication (with a 10-second capture guard) to wake directly to the lock screen, backed by a pure-Swift UDP Wake-on-LAN broadcaster (ports 9 and 7).",
+      "Enforced AppLockManager on every background transition (0s grace period) with a UIWindow privacy shield, Face ID / passcode gate, and runtime defense-in-depth checks.",
+      "Isolated optional Android TV control in MacPeek/TV/ for EShare-based TVs, paired with a ~29 KB no-Gradle pure-Java helper APK (MacPeekTV) providing a 60 fps red cursor overlay, full leanback app discovery, and direct text input.",
+      "Documented the repository with AGENTS.md, ARCHITECTURE.md, and SETUP.md so developers can copy one prompt into their AI coding agent to build and sign locally with a free Apple ID."
+    ],
+    "evidenceResults": [
+      "Deployed MacPeek’s own public landing page (macpeek.enigmare.xyz) directly from an iPhone using MacPeek to control the Mac.",
+      "Verified automatic display wake from lid-open sleep straight to the live macOS lock screen on real hardware, plus EShare TV remote control on Android 14 Go (itel L4360N).",
+      "Zero third-party dependencies across macOS, iOS, and Android; 8/8 passing protocol unit tests; MIT-licensed public release on GitHub."
+    ],
+    "engineeringHighlights": [
+      "Zero-detour ScreenCaptureKit NV12 → VideoToolbox H.264 streaming over TLS 1.2 ECDHE-PSK (ChaCha20-Poly1305) with zero external packages.",
+      "Automatic local display wake (IOPMAssertionDeclareUserActivity), pure-Swift UDP Wake-on-LAN, 0s-grace Face ID app lock, and an optional ~29 KB pure-Java Android TV helper APK."
+    ],
+    "whatWasDone": [
+      "Built MacPeekHost (macOS 14+ menu-bar app) for ScreenCaptureKit capture, VideoToolbox H.264 encoding, CGEvent input injection, TLS pairing/lockout, and automatic display wake.",
+      "Built MacPeek (iOS 17+ SwiftUI app) with low-latency H.264 canvas rendering, velocity trackpad, keyboard/dictation, modifier bar, Wake-on-LAN, and 0s-grace Face ID / Passcode lock.",
+      "Engineered Shared/StreamProtocol.swift for binary framing, codecs, MAC validation, and TLS ECDHE-PSK helpers, covered by unit tests.",
+      "Built MacPeekTV (~29 KB pure-Java Android helper, no Gradle) with Accessibility red-cursor overlay, app discovery, and direct typing for EShare smart TVs.",
+      "Shipped the public interactive website at macpeek.enigmare.xyz and agent-ready setup documentation (AGENTS.md, ARCHITECTURE.md, SETUP.md)."
+    ],
+    "technologies": [
+      "Swift",
+      "SwiftUI",
+      "ScreenCaptureKit",
+      "VideoToolbox H.264",
+      "TLS 1.2 ECDHE-PSK",
+      "ChaCha20-Poly1305",
+      "Apple Keychain",
+      "Wake-on-LAN",
+      "Java (Android)",
+      "Tailscale"
+    ],
+    "links": {
+      "web": "https://macpeek.enigmare.xyz",
+      "github": "https://github.com/abdulwarith001/macpeek"
+    }
+  },
+  {
     "id": "money-wrapped",
     "title": "MoneyWrapped",
     "category": "Fintech · Client-Side Analytics",
     "shortDescription": "100% on-device financial year-in-review web app turning bank statements (PDF, CSV, Excel) into an animated 10-slide interactive story and shareable PNG poster.",
     "pipeline": "PDF / CSV / XLSX upload → on-device bank parser → local analytics → 10-slide story & PNG card",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "problemObjective": "Users want an engaging annual breakdown of their personal spending without uploading sensitive bank statements or financial history to third-party servers.",
     "contribution": "Built the TypeScript/Vite client-side web application, calibrated Nigerian bank PDF parsers (including in-browser unlocking for password-protected PDFs), universal CSV/Excel column mapper, local analytics engine, 10-slide 9:16 story player, Web Audio API sound effects, and downloadable PNG share card.",
     "architectureDecisions": [
@@ -408,7 +481,13 @@
       "Integrated bundled studio MP3 tracks with 1-tap cycling and Web Audio API tactile sound effects.",
       "Built 4 downloadable PNG share card themes with a privacy toggle to hide exact monetary amounts before saving."
     ],
-    "technologies": ["TypeScript", "Vite", "Client-Side Parsing", "PDF / CSV / XLSX", "Web Audio API"],
+    "technologies": [
+      "TypeScript",
+      "Vite",
+      "Client-Side Parsing",
+      "PDF / CSV / XLSX",
+      "Web Audio API"
+    ],
     "links": {
       "live": "https://money-wrapped.enigmare.xyz/",
       "github": "https://github.com/abdulwarith001/money-wrapped"
@@ -441,7 +520,15 @@
       "Implemented simultaneous Movie and TV show discovery with Vibe-O-Meter scoring and YouTube trailer playback.",
       "Built the frontend with React 19, TypeScript, Tailwind CSS v4, Framer Motion, Swiper, and Clerk authentication."
     ],
-    "technologies": ["Next.js", "TypeScript", "Groq SDK", "Llama 3.3 70B", "TMDB API", "Clerk", "Tailwind CSS"],
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Groq SDK",
+      "Llama 3.3 70B",
+      "TMDB API",
+      "Clerk",
+      "Tailwind CSS"
+    ],
     "links": {
       "live": "https://movieverse.enigmare.xyz/",
       "github": "https://github.com/abdulwarith001/movieverse"
@@ -453,7 +540,11 @@
     "category": "Media · Streaming · Full-Stack",
     "shortDescription": "Full-stack digital radio & media broadcasting platform with live HLS streaming, GeoIP listener analytics, Cloudflare R2/S3 media pipelines, and an analytics admin dashboard.",
     "pipeline": "Live HLS broadcast + R2/S3 media → Express/MongoDB/Redis API → GeoIP analytics & Admin dashboard",
-    "platforms": ["Web", "Admin", "Backend"],
+    "platforms": [
+      "Web",
+      "Admin",
+      "Backend"
+    ],
     "image": "/images/oyoahead.jpg",
     "problemObjective": "Deliver a reliable, live civic radio and digital media platform capable of streaming broadcasts to local and diaspora audiences while giving operators real-time listener geography, engagement metrics, and content management.",
     "contribution": "Built the complete 3-app platform end-to-end: the public React/TypeScript streaming web app (hls.js), the Node.js/Express 5/TypeScript backend API with MongoDB, Upstash Redis, GeoIP analytics, and S3/R2 media pipelines, and the Redux/Recharts admin dashboard.",
@@ -560,7 +651,13 @@
       "Leveraged Web Crypto API for client-side cryptographic key generation and encryption.",
       "Engineered single-use ephemeral storage that automatically burns records upon access."
     ],
-    "technologies": ["Next.js", "Upstash Redis", "Web Crypto API", "Nanoid", "Tailwind CSS"],
+    "technologies": [
+      "Next.js",
+      "Upstash Redis",
+      "Web Crypto API",
+      "Nanoid",
+      "Tailwind CSS"
+    ],
     "links": {
       "github": "https://github.com/abdulwarith001/always-secure"
     }

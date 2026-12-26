@@ -401,7 +401,13 @@ const SimpleWebsite = () => {
             </p>
 
             <p>
-              Finally, I care a lot about privacy-first software.{" "}
+              Finally, I care a lot about privacy-first software. I built{" "}
+              <InlineLink to="/projects/macpeek">MacPeek</InlineLink> (
+              <InlineLink href="https://macpeek.enigmare.xyz">live</InlineLink> ·{" "}
+              <InlineLink href="https://github.com/abdulwarith001/macpeek">GitHub</InlineLink> ·{" "}
+              <InlineLink to="/projects/macpeek">case study</InlineLink>), a 100% free, pure-Swift iPhone app
+              to mirror, wake, and control my Mac (and my EShare Android TV) strictly over local Wi-Fi with zero
+              cloud relay or third-party dependencies—I even used it to deploy its own website from my phone.{" "}
               <InlineLink to="/projects/money-wrapped">MoneyWrapped</InlineLink> (
               <InlineLink href="https://money-wrapped.enigmare.xyz/">live</InlineLink> ·{" "}
               <InlineLink href="https://github.com/abdulwarith001/money-wrapped">GitHub</InlineLink> ·{" "}
@@ -424,7 +430,7 @@ const SimpleWebsite = () => {
 
           <p className="text-base md:text-[17.5px] leading-relaxed">
             <span className="font-medium text-neutral-950 dark:text-white">Languages:</span> TypeScript, JavaScript,
-            Python, SQL, Bash.{" "}
+            Python, Swift, SQL, Bash.{" "}
             <span className="font-medium text-neutral-950 dark:text-white">Backend &amp; Data:</span> Node.js, Express,
             Fastify, PostgreSQL, MongoDB, Redis, SQLite (Drizzle), REST APIs, WebSockets, payment &amp; ledger
             integrations (Paystack, banking APIs).{" "}
