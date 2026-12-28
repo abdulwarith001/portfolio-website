@@ -452,6 +452,56 @@
     }
   },
   {
+    "id": "clippy",
+    "title": "Clippy",
+    "category": "Systems · Native macOS / iOS · Security",
+    "shortDescription": "Pure-Swift, zero-dependency, strictly local clipboard history manager for Mac and iPhone with text/links/images, 7-day retention, QR TLS sync, and silent Back Tap capture.",
+    "pipeline": "NSPasteboard / Back Tap Shortcut → ClipStore (SHA-256 dedupe + 7d expiry) → TLS 1.2 ECDHE-PSK (TCP 5920) → iOS & Mac Sync",
+    "platforms": [
+      "macOS & iOS"
+    ],
+    "image": "/images/clippy.png",
+    "problemObjective": "Existing cross-device clipboard managers rely on cloud relays, accounts, or paid subscriptions (or a $99/yr CloudKit account). Clippy was built as a free, private, local-first clipboard history for text, links, and images across Mac and iPhone.",
+    "contribution": "Designed and engineered the entire project solo with zero third-party packages: shared storage/crypto/framing layer (Shared/), macOS menu-bar popover app (ClippyMac), iOS SwiftUI companion app with silent AppIntents shortcut (ClippyiOS), documentation, and the animated launch website.",
+    "architectureDecisions": [
+      "Encrypted direct sync over TCP port 5920 using TLS 1.2 ECDHE-PSK (ChaCha20-Poly1305) with one-time 256-bit QR pairing tokens (300s TTL, auto-rotating after pair, 5-attempt lockout) and HMAC-SHA256 challenge-response binding every session strictly to its exact key.",
+      "Stored clip metadata atomically on disk (Application Support/Clippy/index.json) with disk-backed images (PNG under 2 MB, JPEG 0.82 for larger images, capped at 2560px), SHA-256 deduplication, 7-day auto-expiry, pinned clip retention, and 7-day deletion tombstones to prevent sync resurrection.",
+      "Unified the macOS experience inside a single transient NSPopover (Clips, in-place QR pairing, Settings) with global ⌘⇧V search, hover Pin/Delete, and automatic filtering of password-manager copies (org.nspasteboard.ConcealedType) and excluded apps.",
+      "Addressed Apple's background iOS pasteboard restriction honestly: automatic capture on Mac and near-Mac via Universal Clipboard, plus a silent offline 2-step Back Tap Shortcut (Get Clipboard → Save Clipboard to Clippy, openAppWhenRun = false) away from the Mac.",
+      "Supported seamless away-from-home sync via Bonjour (_clippy._tcp.) on LAN and Tailscale IPs (100.64.0.0/10), paired with an optional Face ID / Passcode app lock and Apple Keychain credential storage."
+    ],
+    "evidenceResults": [
+      "Live launch site at clippy.enigmare.xyz featuring an animated iPhone 16 Pro workflow walkthrough, custom scissor paper-tear theme transition, and agent-first setup prompts.",
+      "Verified live QR pairing, encrypted cross-device sync (text, links, and 741 KB images), Universal Clipboard capture, and silent offline Back Tap Shortcuts on real macOS and iOS hardware.",
+      "Zero third-party packages and zero cloud backends; MIT-licensed open-source release on GitHub."
+    ],
+    "engineeringHighlights": [
+      "TLS 1.2 ECDHE-PSK (ChaCha20-Poly1305) sync with one-time 256-bit QR pairing tokens and HMAC-SHA256 challenge-response authentication (no 6-digit PIN brute-force surface).",
+      "Atomic disk-backed storage with SHA-256 deduplication, 7-day expiry/tombstone sync, and silent offline iPhone capture via AppIntents (openAppWhenRun = false)."
+    ],
+    "whatWasDone": [
+      "Built Shared/ core modules (ClipItem, ClipTLS, SyncFraming, ClipKeychain, ClipStore) compiled directly into both macOS and iOS targets.",
+      "Built ClippyMac (macOS 14+ menu-bar app) with a single NSPopover switching cleanly between Clips, QR Pairing, and Settings, plus global ⌘⇧V search and clipboard privacy exclusions.",
+      "Built ClippyiOS (iOS 17+ SwiftUI app) with Compact/Cards layout toggle, filter dropdown, multi-select batch delete, swipe Pin/Delete, QR scanner, Face ID lock, and SaveClipboardIntent.",
+      "Shipped the animated website at clippy.enigmare.xyz along with agent-ready docs (AGENTS.md, ARCHITECTURE.md, SETUP.md, PRIVACY.md)."
+    ],
+    "technologies": [
+      "Swift",
+      "SwiftUI",
+      "AppIntents",
+      "TLS 1.2 ECDHE-PSK",
+      "ChaCha20-Poly1305",
+      "HMAC-SHA256",
+      "Apple Keychain",
+      "Bonjour",
+      "Tailscale"
+    ],
+    "links": {
+      "web": "https://clippy.enigmare.xyz",
+      "github": "https://github.com/abdulwarith001/clippy"
+    }
+  },
+  {
     "id": "money-wrapped",
     "title": "MoneyWrapped",
     "category": "Fintech · Client-Side Analytics",

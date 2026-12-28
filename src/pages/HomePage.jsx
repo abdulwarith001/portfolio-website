@@ -8,6 +8,97 @@ import { trackEvent } from "../lib/analytics";
 const CONTACT_EMAIL = "abdulwarith@enigmare.xyz";
 const OLLAMA_CMD = "ollama run hf.co/enigmare/nylon-v1";
 
+const FEATURED_PROJECTS = [
+  {
+    to: "/projects/noteiq",
+    title: "NoteIQ",
+    tag: "Founder",
+    description:
+      "AI study platform shipped across web, iOS, and Android—turning notes into quizzes, flashcards, and podcasts for 1,000+ active users in two months.",
+  },
+  {
+    to: "/projects/macpeek",
+    title: "MacPeek",
+    description:
+      "Pure-Swift, zero-dependency iPhone app to wake, mirror, and control a Mac over local Wi-Fi.",
+  },
+  {
+    to: "/projects/nova",
+    title: "Nova Agent",
+    description:
+      "Open-source local AI agent runtime on npm with Markdown memory, web browsing, and Google Workspace tools.",
+  },
+  {
+    to: "/projects/money-wrapped",
+    title: "MoneyWrapped",
+    description:
+      "100% on-device Spotify Wrapped–style year in review for Nigerian bank statements, including locked PDFs.",
+  },
+  {
+    to: "/projects/openlaw",
+    title: "OpenLaw",
+    description:
+      "Citation-grounded AI assistant for the Nigerian Constitution with exact section references and voice playback.",
+  },
+];
+
+const MORE_PROJECTS = [
+  {
+    to: "/projects/clippy",
+    title: "Clippy",
+    description:
+      "Local-first Mac & iPhone clipboard history synced over TLS 1.2 with 7-day retention and silent Back Tap capture.",
+  },
+  {
+    to: "/projects/shindara",
+    title: "Shindara",
+    tag: "pre-deployment",
+    description:
+      "Private 20-year childhood archive for my daughter saving photos, voice notes, and letters in plain readable files.",
+  },
+  {
+    to: "/projects/oyo-ahead",
+    title: "Oyo Ahead Radio",
+    description:
+      "Live digital radio and video broadcasting platform with a real-time audience analytics dashboard.",
+  },
+  {
+    to: "/projects/movieverse",
+    title: "MovieVerse",
+    description:
+      "AI movie and TV discovery engine for searching by mood and narrative vibe instead of titles.",
+  },
+  {
+    to: "/projects/always-secure",
+    title: "Always Secure",
+    description:
+      "Zero-knowledge browser secret sharing that encrypts payloads client-side and burns after one read.",
+  },
+];
+
+const STACK_ROWS = [
+  {
+    label: "Languages",
+    items: "TypeScript, JavaScript, Python, Swift, SQL, Bash",
+  },
+  {
+    label: "Backend & Data",
+    items: "Node.js, Express, Fastify, PostgreSQL, MongoDB, Redis, SQLite (Drizzle), WebSockets, Paystack",
+  },
+  {
+    label: "Frontend & Mobile",
+    items: "React, Next.js, React Native, Expo, Redux Toolkit, Tailwind CSS",
+  },
+  {
+    label: "AI & Automation",
+    items: "PyTorch, LLM pretraining & SFT/DPO, BPE tokenization, RAG (Pinecone), OpenAI & Anthropic SDKs, Playwright",
+  },
+  {
+    label: "Infrastructure",
+    items: "Docker, AWS (EC2, S3), Cloudflare R2, GitHub Actions, Jest, Vitest, Supertest, Linux",
+  },
+];
+
 const InlineLink = ({ href, to, children, download }) => {
   const classes =
     "font-medium text-neutral-950 dark:text-white underline decoration-neutral-300 dark:decoration-neutral-700 underline-offset-4 hover:decoration-neutral-950 dark:hover:decoration-white transition-colors";
@@ -47,6 +138,7 @@ const InlineLink = ({ href, to, children, download }) => {
 const SimpleWebsite = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showHireForm, setShowHireForm] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedOllama, setCopiedOllama] = useState(false);
 
@@ -140,7 +232,7 @@ const SimpleWebsite = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-neutral-700 dark:bg-[#050505] dark:text-[#c4c4c4] transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <div className="relative min-h-screen w-full bg-white text-neutral-700 dark:bg-[#050505] dark:text-[#c4c4c4] transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
       <SEO
         title="Abdulwarith | Software Engineer"
         description="Software Engineer building backend systems, AI infrastructure, and production web and mobile applications."
@@ -178,19 +270,11 @@ const SimpleWebsite = () => {
             Hi, I’m Abdulwarith.
           </h1>
 
-          <div className="space-y-4 text-lg md:text-[19px] leading-relaxed">
-            <p>
-              I’m a <span className="font-medium text-neutral-950 dark:text-white">Software Engineer</span> who builds
-              backend systems, AI products, and web and mobile apps. Right now, I’m building financial and payroll
-              software at <InlineLink to="/projects/paypaxe">Paypaxe</InlineLink> and independently working on{" "}
-              <InlineLink to="/projects/nylon-v1">Nylon</InlineLink>—a small language model I trained from scratch.
-            </p>
-            <p>
-              Over the past few years, I’ve built money-moving backends, launched mobile apps to the App Store and
-              Google Play, grown an AI study app past 1,000 active users in two months, and shipped open-source tools. I
-              enjoy taking messy ideas all the way to real software people use every day.
-            </p>
-          </div>
+          <p className="text-lg md:text-[19px] leading-relaxed">
+            I’m a <span className="font-medium text-neutral-950 dark:text-white">Software Engineer</span> building
+            backend systems, AI infrastructure, and web and mobile apps. I enjoy taking hard ideas from scratch all the
+            way to software people use every day.
+          </p>
 
           {/* Inline Action Row */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-base">
@@ -216,31 +300,28 @@ const SimpleWebsite = () => {
         </section>
 
         {/* RIGHT NOW (NYLON) */}
-        <section id="projects" className="mt-16 md:mt-20 space-y-5 scroll-mt-12">
-          <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
+        <section id="projects" className="mt-14 md:mt-16 space-y-4 scroll-mt-12">
+          <h2 className="text-2xl md:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
             Right now
           </h2>
 
-          <div className="space-y-4 text-base md:text-[17.5px] leading-relaxed">
+          <div className="space-y-4 text-base md:text-[17px] leading-relaxed">
             <p>
-              After building several AI products on top of hosted APIs, I wanted to understand what actually happens
-              under the hood—so I started <InlineLink to="/projects/nylon-v1">Nylon</InlineLink>.
-            </p>
-            <p>
-              I trained{" "}
-              <span className="font-medium text-neutral-950 dark:text-white">Nylon V1 (338M parameters)</span> from
-              scratch on 5.36 billion tokens using two RTX 5090 GPUs for under $100, fine-tuned it to follow
-              instructions cleanly, and published the open weights on{" "}
-              <InlineLink href="https://huggingface.co/enigmare/nylon-v1">Hugging Face</InlineLink> (
-              <InlineLink to="/projects/nylon-v1">case study</InlineLink>). You can run it right on your own machine:
+              I’m building <InlineLink to="/projects/nylon-v1">Nylon</InlineLink> to understand language models from
+              first principles. I trained{" "}
+              <span className="font-medium text-neutral-950 dark:text-white">Nylon V1 (338M)</span> from scratch on
+              5.36B tokens across two RTX 5090s for under $100, aligned it with SFT and DPO, and released open weights
+              on <InlineLink href="https://huggingface.co/enigmare/nylon-v1">Hugging Face</InlineLink>:
             </p>
 
             {/* Sleek Inline Copyable Ollama Strip */}
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-800/90 font-mono text-xs md:text-sm">
-              <code className="text-neutral-800 dark:text-neutral-200 truncate">
-                <span className="text-neutral-400 dark:text-neutral-600 select-none mr-2">$</span>
-                {OLLAMA_CMD}
-              </code>
+            <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-800/90 font-mono text-[11px] sm:text-xs md:text-sm">
+              <div className="min-w-0 flex-1 overflow-x-auto">
+                <code className="text-neutral-800 dark:text-neutral-200 whitespace-nowrap">
+                  <span className="text-neutral-400 dark:text-neutral-600 select-none mr-2">$</span>
+                  {OLLAMA_CMD}
+                </code>
+              </div>
               <button
                 type="button"
                 onClick={() => copyText(OLLAMA_CMD, setCopiedOllama, "ollama_cmd_copied")}
@@ -262,197 +343,121 @@ const SimpleWebsite = () => {
             </div>
 
             <p>
-              Training V1 showed me where small models hit storage and data walls. So before attempting my next{" "}
-              <span className="font-medium text-neutral-950 dark:text-white">planned 1.3B-parameter model</span> (not
-              yet trained), I built a custom tokenizer (
-              <InlineLink to="/technical-reports/nylon-tokenizer">Nylon-Tokenizer</InlineLink>) that cuts training
-              storage in half and wrote out a two-stage data plan (
-              <InlineLink to="/technical-reports/nylon-data-curation">Data Curation Report</InlineLink>). You can read
-              the whole journey and download both PDFs on{" "}
-              <InlineLink to="/technical-reports">Technical Reports</InlineLink>.
+              Ahead of my planned 1.3B-parameter run (not yet trained), I built{" "}
+              <InlineLink to="/technical-reports/nylon-tokenizer">Nylon-Tokenizer</InlineLink> to halve shard storage
+              and wrote the <InlineLink to="/technical-reports/nylon-data-curation">two-stage data plan</InlineLink>.
+              Full writeups and PDFs live on <InlineLink to="/technical-reports">Technical Reports</InlineLink>.
             </p>
           </div>
         </section>
 
         {/* BEFORE THAT (WORK EXPERIENCE) */}
-        <section id="experience" className="mt-16 md:mt-20 space-y-8 scroll-mt-12">
-          <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
+        <section id="experience" className="mt-14 md:mt-16 space-y-6 scroll-mt-12">
+          <h2 className="text-2xl md:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
             How I got here
           </h2>
 
-          <div className="space-y-9">
-            <article className="space-y-2">
-              <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
-                Backend &amp; Mobile Systems Engineer at{" "}
-                <InlineLink to="/projects/paypaxe">Paypaxe</InlineLink>
+          <div className="space-y-7">
+            <article className="space-y-1.5">
+              <h3 className="text-lg md:text-[19px] font-semibold text-neutral-950 dark:text-[#f2f2f2]">
+                Backend &amp; Mobile Systems Engineer at <InlineLink to="/projects/paypaxe">Paypaxe</InlineLink>
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
-                Dec 2024 – Present · Nigeria ·{" "}
-                <InlineLink href="https://paypaxe.com">Web</InlineLink> ·{" "}
+                Dec 2024 – Present · Nigeria · <InlineLink href="https://paypaxe.com">Web</InlineLink> ·{" "}
                 <InlineLink href="https://play.google.com/store/apps/details?id=com.paypaxe.paypaxe">
                   Google Play
-                </InlineLink>{" "}
-                · <InlineLink to="/projects/paypaxe">Case study</InlineLink>
+                </InlineLink>
               </p>
-              <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                At Paypaxe, I built the financial core behind both the consumer app and a separate B2B Payroll &amp;
-                PAYE platform for Nigerian businesses—handling{" "}
-                <span className="font-medium text-neutral-950 dark:text-white">
-                  double-entry wallet accounting, duplicate-charge protection, automated statutory tax calculations,
-                  and virtual accounts
-                </span>
-                —and shipped the companion mobile app to Google Play.
+              <p className="text-base md:text-[17px] leading-relaxed pt-0.5">
+                Built the double-entry wallet ledger, B2B payroll &amp; Nigerian PAYE backend, virtual accounts, and the
+                companion Google Play mobile app.
               </p>
             </article>
 
-            <article className="space-y-2">
-              <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
-                Lead Full-Stack Engineer at <InlineLink to="/projects/noteiq">NoteIQ</InlineLink>
-              </h3>
-              <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
-                Jan 2026 – Oct 2026 ·{" "}
-                <InlineLink href="https://noteiq.enigmare.xyz/">Web</InlineLink> · iOS App Store &amp;{" "}
-                <InlineLink href="https://play.google.com/store/apps/details?id=com.enigmare.noteiq">
-                  Google Play
-                </InlineLink>{" "}
-                · <InlineLink to="/projects/noteiq">Case study</InlineLink>
-              </p>
-              <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                In parallel, I founded and built NoteIQ from scratch—using background AI workers to turn uploaded
-                PDFs, slides, and notes into summaries, quizzes, flashcards, and audio podcasts. I shipped the entire
-                stack across web, iOS, and Android with built-in billing, growing it to{" "}
-                <span className="font-medium text-neutral-950 dark:text-white">
-                  over 1,000 active users within two months
-                </span>
-                .
-              </p>
-            </article>
-
-            <article className="space-y-2">
-              <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
+            <article className="space-y-1.5">
+              <h3 className="text-lg md:text-[19px] font-semibold text-neutral-950 dark:text-[#f2f2f2]">
                 Lead Backend &amp; Frontend Engineer at <InlineLink to="/projects/luckywho">Luckywho</InlineLink>
               </h3>
               <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">
-                Dec 2023 – Dec 2024 · Nigeria · <InlineLink href="https://luckywho.ng">Web</InlineLink> ·{" "}
-                <InlineLink to="/projects/luckywho">Case study</InlineLink>
+                Dec 2023 – Dec 2024 · Nigeria · <InlineLink href="https://luckywho.ng">Web</InlineLink>
               </p>
-              <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Before Paypaxe, I{" "}
-                <span className="font-medium text-neutral-950 dark:text-white">
-                  built the entire 3-portal backend and led frontend development
-                </span>{" "}
-                for Luckywho, serving players, retail merchants, and internal admins. I engineered it so money never
-                suffers rounding drift, tickets can’t oversell during peak traffic, payout bank names are verified
-                automatically, and receipts, refunds, and recurring draws run without manual intervention.
+              <p className="text-base md:text-[17px] leading-relaxed pt-0.5">
+                Engineered the 3-portal backend and led frontend delivery for players, merchants, and admins—with exact
+                ledger math, oversell protection, and automated draws.
               </p>
             </article>
 
-            <article className="space-y-2">
-              <h3 className="text-lg md:text-xl font-semibold text-neutral-950 dark:text-[#f2f2f2]">
+            <article className="space-y-1.5">
+              <h3 className="text-lg md:text-[19px] font-semibold text-neutral-950 dark:text-[#f2f2f2]">
                 Full-Stack Engineer at Rogers and Co.
               </h3>
-              <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">Feb 2024 – Dec 2024</p>
-              <p className="text-base md:text-[17px] leading-relaxed pt-1">
-                Around the same time, I worked on an e-learning platform with separate workspaces and permissions for
-                students, instructors, and parents, keeping course progress synced cleanly across the app.
+              <p className="text-sm text-neutral-500 dark:text-[#8a8a8a]">Feb 2024 – Dec 2024 · Contract</p>
+              <p className="text-base md:text-[17px] leading-relaxed pt-0.5">
+                Built role-based workspaces and synced course progress across students, instructors, and parents on an
+                e-learning platform.
               </p>
             </article>
           </div>
         </section>
 
-        {/* OTHER THINGS I HAVE SHIPPED */}
-        <section className="mt-16 md:mt-20 space-y-5">
-          <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
-            Other things I have shipped
+        {/* INDEPENDENT WORK */}
+        <section className="mt-14 md:mt-16 space-y-5">
+          <h2 className="text-2xl md:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
+            Independent work
           </h2>
 
-          <div className="space-y-5 text-base md:text-[17.5px] leading-relaxed">
-            <p>
-              Outside of company work, I love building tools for real people and problems I care about. I built{" "}
-              <InlineLink to="/projects/oyo-ahead">Oyo Ahead Radio</InlineLink> (
-              <InlineLink href="https://oyoaheadradio.live">live</InlineLink> ·{" "}
-              <InlineLink to="/projects/oyo-ahead">case study</InlineLink>), a live digital radio and video
-              broadcasting platform for local and diaspora listeners with a real-time audience dashboard. On a much
-              more personal note, I’m also building <InlineLink to="/projects/shindara">Shindara</InlineLink>{" "}
-              <span className="text-sm text-neutral-500 dark:text-[#8a8a8a]">(pre-deployment)</span> (
-              <InlineLink href="https://github.com/abdulwarith001/shindara-backend">backend</InlineLink> ·{" "}
-              <InlineLink href="https://github.com/abdulwarith001/shindara-mobile">mobile</InlineLink> ·{" "}
-              <InlineLink to="/projects/shindara">case study</InlineLink>)—a 20-year digital childhood archive for my
-              daughter, designed so every photo, voice note, quote, and letter from both parents is saved in plain,
-              readable files that will outlive the app itself.
-            </p>
+          <ul id="shipped-projects-list" className="space-y-4 text-base md:text-[17px] leading-relaxed">
+            {(showAllProjects ? [...FEATURED_PROJECTS, ...MORE_PROJECTS] : FEATURED_PROJECTS).map((project) => (
+              <li key={project.to}>
+                <InlineLink to={project.to}>{project.title}</InlineLink>
+                {project.tag && (
+                  <span className="ml-1.5 text-sm text-neutral-500 dark:text-[#8a8a8a]">({project.tag})</span>
+                )}
+                <span className="text-neutral-400 dark:text-neutral-600"> — </span>
+                <span>{project.description}</span>
+              </li>
+            ))}
+          </ul>
 
-            <p>
-              A lot of my independent work explores practical AI tools that stay grounded and useful. I created{" "}
-              <InlineLink to="/projects/nova">Nova Agent</InlineLink> (
-              <InlineLink href="https://www.npmjs.com/package/novaa-agent">npm</InlineLink> ·{" "}
-              <InlineLink href="https://github.com/abdulwarith001/nova">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/nova">case study</InlineLink>), an open-source local AI assistant that runs on
-              your machine, remembers in plain Markdown, browses the web, connects to Google Workspace, and recovers
-              when tools fail. I also built <InlineLink to="/projects/openlaw">OpenLaw</InlineLink> (
-              <InlineLink href="https://openlaw.live">live</InlineLink> ·{" "}
-              <InlineLink href="https://github.com/abdulwarith001/openlaw">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/openlaw">case study</InlineLink>) so anyone can ask questions about the
-              Nigerian Constitution and get exact section citations with optional Nigerian voice playback, and{" "}
-              <InlineLink to="/projects/movieverse">MovieVerse</InlineLink> (
-              <InlineLink href="https://movieverse.enigmare.xyz/">live</InlineLink> ·{" "}
-              <InlineLink to="/projects/movieverse">case study</InlineLink>) for finding movies and shows by mood
-              instead of titles.
-            </p>
-
-            <p>
-              Finally, I care a lot about privacy-first software. I built{" "}
-              <InlineLink to="/projects/macpeek">MacPeek</InlineLink> (
-              <InlineLink href="https://macpeek.enigmare.xyz">live</InlineLink> ·{" "}
-              <InlineLink href="https://github.com/abdulwarith001/macpeek">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/macpeek">case study</InlineLink>), a 100% free, pure-Swift iPhone app
-              to mirror, wake, and control my Mac (and my EShare Android TV) strictly over local Wi-Fi with zero
-              cloud relay or third-party dependencies—I even used it to deploy its own website from my phone.{" "}
-              <InlineLink to="/projects/money-wrapped">MoneyWrapped</InlineLink> (
-              <InlineLink href="https://money-wrapped.enigmare.xyz/">live</InlineLink> ·{" "}
-              <InlineLink href="https://github.com/abdulwarith001/money-wrapped">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/money-wrapped">case study</InlineLink>) turns Nigerian bank statements (OPay,
-              Kuda, UBA, or any CSV/Excel) into a Spotify Wrapped–style year in review 100% on your own device—even
-              unlocking password-protected PDFs locally so your financial history never touches a server. And{" "}
-              <InlineLink to="/projects/always-secure">Always Secure</InlineLink> (
-              <InlineLink href="https://github.com/abdulwarith001/always-secure">GitHub</InlineLink> ·{" "}
-              <InlineLink to="/projects/always-secure">case study</InlineLink>) encrypts secrets in the browser and
-              burns each link after a single read.
-            </p>
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllProjects((prev) => !prev)}
+              aria-expanded={showAllProjects}
+              aria-controls="shipped-projects-list"
+              className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white underline decoration-neutral-300 dark:decoration-neutral-700 underline-offset-4 transition-colors"
+            >
+              {showAllProjects
+                ? "Show fewer projects"
+                : `Show ${MORE_PROJECTS.length} more projects (${FEATURED_PROJECTS.length + MORE_PROJECTS.length} total)`}
+            </button>
           </div>
         </section>
 
         {/* WHAT I WORK WITH */}
-        <section id="capabilities" className="mt-16 md:mt-20 space-y-4 scroll-mt-12">
-          <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
+        <section id="capabilities" className="mt-14 md:mt-16 space-y-4 scroll-mt-12">
+          <h2 className="text-2xl md:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
             What I work with
           </h2>
 
-          <p className="text-base md:text-[17.5px] leading-relaxed">
-            <span className="font-medium text-neutral-950 dark:text-white">Languages:</span> TypeScript, JavaScript,
-            Python, Swift, SQL, Bash.{" "}
-            <span className="font-medium text-neutral-950 dark:text-white">Backend &amp; Data:</span> Node.js, Express,
-            Fastify, PostgreSQL, MongoDB, Redis, SQLite (Drizzle), REST APIs, WebSockets, payment &amp; ledger
-            integrations (Paystack, banking APIs).{" "}
-            <span className="font-medium text-neutral-950 dark:text-white">Frontend &amp; Mobile:</span> React, Next.js,
-            React Native, Expo, Redux Toolkit, Tailwind CSS.{" "}
-            <span className="font-medium text-neutral-950 dark:text-white">AI &amp; Automation:</span> PyTorch, LLM
-            pretraining &amp; SFT/DPO, byte-level BPE tokenization, RAG (Pinecone), OpenAI &amp; Anthropic SDKs,
-            Playwright.{" "}
-            <span className="font-medium text-neutral-950 dark:text-white">Infrastructure &amp; Testing:</span> Docker,
-            AWS (EC2, S3), Cloudflare R2, GitHub Actions, Jest, Vitest, Supertest, Linux.
-          </p>
+          <dl className="space-y-3 text-sm md:text-[15.5px] leading-relaxed">
+            {STACK_ROWS.map((row) => (
+              <div key={row.label} className="sm:grid sm:grid-cols-[10.5rem_1fr] sm:gap-x-4">
+                <dt className="font-medium text-neutral-950 dark:text-white">{row.label}</dt>
+                <dd className="text-neutral-600 dark:text-[#b0b0b0]">{row.items}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* SAY HELLO */}
-        <section id="contact" className="mt-16 md:mt-20 space-y-4 scroll-mt-12">
-          <h2 className="text-2xl md:text-[30px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
+        <section id="contact" className="mt-14 md:mt-16 space-y-4 scroll-mt-12">
+          <h2 className="text-2xl md:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-[#f2f2f2]">
             Say hello
           </h2>
 
-          <p className="text-base md:text-[17.5px] leading-relaxed">
-            I’m based in Nigeria (WAT / UTC+1) and open to remote Backend, Full-Stack, Mobile, and AI Engineering roles.
-            If you’re building something ambitious and want an engineer who owns systems end-to-end, email me at{" "}
+          <p className="text-base md:text-[17px] leading-relaxed">
+            Based in Nigeria (UTC+1) and open to remote Backend, Full-Stack, Mobile, and AI roles. Email{" "}
             <InlineLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</InlineLink>{" "}
             <button
               type="button"
@@ -472,12 +477,12 @@ const SimpleWebsite = () => {
                 </>
               )}
             </button>
-            , find me on <InlineLink href="https://github.com/abdulwarith001">GitHub</InlineLink>,{" "}
+            , or find me on <InlineLink href="https://github.com/abdulwarith001">GitHub</InlineLink>,{" "}
             <InlineLink href="https://huggingface.co/enigmare">Hugging Face</InlineLink>,{" "}
-            <InlineLink href="https://x.com/enigmare_">X</InlineLink>, or{" "}
-            <InlineLink href="https://wa.me/+2348147801152">WhatsApp</InlineLink>, or grab my{" "}
+            <InlineLink href="https://x.com/enigmare_">X</InlineLink>,{" "}
+            <InlineLink href="https://wa.me/+2348147801152">WhatsApp</InlineLink>, and my{" "}
             <InlineLink href="/files/Abdulwahab Abdulwarith.pdf" download="Abdulwarith_CV.pdf">
-              one-page CV
+              CV
             </InlineLink>
             .
           </p>
@@ -504,11 +509,11 @@ const SimpleWebsite = () => {
           aria-modal="true"
           aria-labelledby="hire-modal-title"
           onClick={() => setShowHireForm(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/75 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 bg-black/50 dark:bg-black/75 backdrop-blur-sm animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0d0d0d] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 md:p-7 space-y-5"
+            className="my-auto w-full max-w-md rounded-2xl bg-white dark:bg-[#0d0d0d] border border-neutral-200 dark:border-neutral-800 shadow-2xl p-6 md:p-7 space-y-5"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
